@@ -4,13 +4,17 @@ status: active
 created: 2026-07-31
 updated: 2026-12-17
 parent: null
-version: 0.67.3
+version: 0.67.4
 ---
 
 # Goal Tree
 
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
+
+## 2026-12-17 · GOAL-021 最终呈审
+
+作者验收 S2，D-005 确认两项设计裁决。[S3 分题交付](GOAL-021-framework-boundaries/attachments/README.md)待最终审阅，目标仍 active。
 
 ## 2026-12-17 · GOAL-021 首轮讨论收束
 
