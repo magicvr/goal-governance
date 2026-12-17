@@ -7,7 +7,7 @@ status: active
 parent: GOAL-022-open-issue-continuity
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.1.0
+version: 0.1.1
 ---
 
 # E-009 · 工程候选与发行前验证
@@ -23,7 +23,7 @@ version: 0.1.0
 
 ## 复核命令
 
-在工程候选工作树执行 `python scripts/stage_skills_mirrors.py --check`、`python -m unittest discover -s docs/tests`（76 项通过，已有双通道测试出现未关闭流 ResourceWarning）与 `git diff --check`。兼容性检查为 ready-for-release-evidence。下列演练复跑 Skills、独立安装引导、scripts 三组测试（依次 112、5、157 项，均通过）及空白检查。临时输出置于仓外。演练对应提交工程文件前的同一工作树内容，不作已发行凭据。
+在工程候选工作树执行 `python scripts/stage_skills_mirrors.py --check`、`python -m unittest discover -s docs/tests`（76 项通过，已有双通道测试出现未关闭流 ResourceWarning）与 `git diff --check`。兼容性检查为 ready-for-release-evidence。下列演练复跑 Skills、独立安装引导、scripts 三组测试（依次为112 项通过，5 项通过，157 项中通过 153 项，跳过 4 项。跳过项不计作通过）及空白检查。临时输出置于仓外。演练对应提交工程文件前的同一工作树内容，不作已发行凭据。
 
 ```text
 python scripts/compatibility_report.py --require-ready --output <temp>/compat.json
