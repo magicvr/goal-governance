@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-17
 updated: 2026-12-18
-version: 0.1.6
+version: 0.1.7
 ---
 
 # 决策索引 · GOAL-021
@@ -20,6 +20,7 @@ version: 0.1.6
 | D-005 | 2026-12-17 | accepted | [作者正式裁决与 S3 授权](01-decision/D-005-design.md) |
 | D-006 | 2026-12-17 | accepted | [验收 S0～S3，变更 B 与工程授权](01-decision/D-006-engineering.md) |
 | D-007 | 2026-12-17 | accepted | [A、B 的工程方案与验收安排](01-decision/D-007-plan.md) |
+| D-008 | 2026-12-18 | accepted | [依 D-006 验收交付并结项](01-decision/D-008-close.md) |
 
 ## 信息需求与阶段门禁
 
