@@ -5,12 +5,12 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.2.7
+version: 0.2.8
 ---
 
 # 目标与议题的显式引用及按需上下文召回研究
 
-**S6 正式交付进行中** · [作者放行](01-decision/D-007-release.md) · [授权及工程计划](01-decision/D-005-implementation.md) · [研究入口](attachments/README.md) · [信息需求](01-decision.md) · [审计](03-audit.md)
+**v0.18.0 已交付，待关门独审与响应** · [作者放行](01-decision/D-007-release.md) · [授权及工程计划](01-decision/D-005-implementation.md) · [研究入口](attachments/README.md) · [信息需求](01-decision.md) · [审计](03-audit.md)
 
 从已知目标出发，读者能沿引用取得相关议题吗？如果其中一个问题需要另一议题的背景，读者能继续按需取材，并在足以回答当前问题时停下吗？以 [#48](https://github.com/magicvr/goal-governance/issues/48) 为原始提问，结合 v0.17.0 落实仓内议题存储、单向引用和按需召回。
 
@@ -38,6 +38,6 @@ version: 0.2.7
 | S3 协议草案呈审 | 按 N1～N3 交付完整草案、示例、兼容边界和代价 | 已验收，见 [D-005](01-decision/D-005-implementation.md) |
 | S4 工程候选与自审 | 正式约定覆盖 N1～N3，验证分发、隔离、兼容和消费边界，self 通过 | [A-006](03-audit/A-006-candidate.md) self pass，已验收 |
 | S5 交叉审计 | 独立意见落盘，响应全部相关意见并合法闭合必改 | [A-007](03-audit/A-007-s5-independent.md) pass，[A-008](03-audit/A-008-response.md) 已响应，作者已验收 |
-| S6 正式交付及关门 | 验证正式发行，回复并关闭 #48，核对验收及关门审计 | 进行中 |
+| S6 正式交付及关门 | 验证正式发行，回复并关闭 #48，核对验收及关门审计 | [已发行并关闭 #48](02-execution/E-014-release.md)，待关门独审与响应 |
 
 [D-007](01-decision/D-007-release.md) 授权按顺序完成发行验证、反馈与关门。
