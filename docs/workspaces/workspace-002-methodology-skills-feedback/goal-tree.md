@@ -12,6 +12,10 @@ version: 0.67.4
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
 
+## 2026-12-17 · GOAL-021 工程扩围
+
+作者验收 S0～S3。[D-006](GOAL-021-framework-boundaries/01-decision/D-006-engineering.md) 在同一目标追加 S4～S7，Root R3 保持进行中。
+
 ## 2026-12-17 · GOAL-021 最终呈审
 
 作者验收 S2，D-005 确认两项设计裁决。[S3 分题交付](GOAL-021-framework-boundaries/attachments/README.md)待最终审阅，目标仍 active。
@@ -501,7 +505,7 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 ├── GOAL-018-host-wait-and-audit-config       [done]  宿主原生目标待答停止与独立审计 CLI 项目配置  progress 100%（S1～S4完成，v0.15.0正式发布）
 ├── GOAL-019-independent-audit-lifecycle      [done] 独立审计与探索子代理的运行边界修正及发布 progress 100%（S1～S4完成，v0.15.1正式发布）
 ├── GOAL-020-goal-drift-detection            [done] 父子目标漂移的漏审根因、防护与发布 progress 100%（S1～S4完成，v0.16.0正式验收）
-└── GOAL-021-framework-boundaries  [active] 治理框架职责边界、规则复杂性与长期维护成本研究
+└── GOAL-021-framework-boundaries  [active] 框架职责边界研究、修订与正式交付
 ```
 
 ## 状态表
@@ -528,7 +532,7 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 | GOAL-018-host-wait-and-audit-config | 宿主原生目标待答停止与独立审计 CLI 项目配置 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-12 |
 | GOAL-019-independent-audit-lifecycle | 独立审计与探索子代理的运行边界修正及发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-13 |
 | GOAL-020-goal-drift-detection | 父子目标漂移的漏审根因、防护与发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-16 |
-| GOAL-021-framework-boundaries | 治理框架职责边界、规则复杂性与长期维护成本研究 | GOAL-001-methodology-skills-feedback-evolution | active | — | 2026-12-17 |
+| GOAL-021-framework-boundaries | 框架职责边界研究、修订与正式交付 | GOAL-001-methodology-skills-feedback-evolution | active | — | 2026-12-17 |
 
 ## 编号
 

@@ -20,3 +20,4 @@ version: 0.1.6
 | E-005 | 2026-12-17 | recorded | [回应与核查](02-execution/E-005-response.md) |
 | E-006 | 2026-12-17 | recorded | [分题交付](02-execution/E-006-delivery.md) |
 | E-007 | 2026-12-17 | recorded | [交付检查点](02-execution/E-007-review.md) |
+| E-008 | 2026-12-17 | recorded | [S4 研究验收与工程定界](02-execution/E-008-scope.md) |
