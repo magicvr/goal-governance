@@ -23,6 +23,8 @@ File 和 MCP 均无固定 AI 宿主运行要求。v2 兼容矩阵登记四宿主
 - **创建或推送 annotated tag** 仍须维护者授权（人或受控流程）。自动化**不得**把缺少 tag / 门禁失败的工作树写成已发布。
 - `docs/releases/runtime/v*/` 是对应发布时点的 SHA 固定原始 capture，不随仓库后续退役决定回写。`v0.12.1` stdout 中对 Web parser / Web CI 的提及仅证明 capture 当时观察到的历史状态；自 workspace-002 GOAL-004 起，它们不再构成当前 Web consumer、支持声明或回归门禁，也不得据此恢复已删除资产。
 
+需要核对早期 Grok 记录时，在完整历史仓运行 `python -m unittest discover -s scripts/historical`。历史报告与日志保留于原位置，通用发行测试不读取这些记录。
+
 ## Skills / Core 安装包（消费方资产 · GOAL-023）
 
 其他项目应安装 **skills** 归档（**内嵌 core**），而不是整个 monorepo。可选并行挂载 **core-only** 与 **bootstrap** 脚本。
