@@ -2,7 +2,7 @@
  "schemaId": "https://github.com/magicvr/goal-governance/schema/skills-consumer-compatibility-matrix/v2",
  "format": "goal-governance.skills-consumer-compatibility-matrix",
  "formatVersion": "2.0.0",
- "candidateRevision": "v0.17.0",
+ "candidateRevision": "v0.18.0",
  "canonicalContractPath": "docs/contracts/skills-consumer-contract.json",
  "protocol": {
   "current": "0.1.0",

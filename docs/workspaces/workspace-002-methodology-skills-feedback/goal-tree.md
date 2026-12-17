@@ -4,13 +4,49 @@ status: active
 created: 2026-07-31
 updated: 2026-12-18
 parent: null
-version: 0.67.5
+version: 0.68.8
 ---
 
 # Goal Tree
 
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
+
+## 2026-12-18 · GOAL-022 进入 S6
+
+[D-007](GOAL-022-open-issue-continuity/01-decision/D-007-release.md) 登记 S5 验收与正式交付授权。目标 active，发行及消费验证后依次反馈 #48、审计并关门。
+
+## 2026-12-18 · GOAL-022 交叉审计呈审
+
+[A-007](GOAL-022-open-issue-continuity/03-audit/A-007-s5-independent.md) independent pass，[A-008](GOAL-022-open-issue-continuity/03-audit/A-008-response.md) 已响应，开放必改 0。S5 待作者验收，S6 未启动。目标保持 active。
+
+## 2026-12-18 · GOAL-022 进入 S5
+
+[D-006](GOAL-022-open-issue-continuity/01-decision/D-006-cross.md) 登记作者验收 S4 及交叉审计授权，I-010 verified。S5 进行中。
+
+## 2026-12-18 · GOAL-022 工程候选停机呈审
+
+[E-009](GOAL-022-open-issue-continuity/02-execution/E-009-candidate.md) 已核工程验证，[A-006](GOAL-022-open-issue-continuity/03-audit/A-006-candidate.md) self pass。S4 已完成，S5 尚未派发，目标 active。
+
+## 2026-12-18 · GOAL-022 草案验收及正式实施
+
+[D-005](GOAL-022-open-issue-continuity/01-decision/D-005-implementation.md) 登记草案验收与最小实施授权。S4 工程候选与自审，本轮止于独立审计前。Root R3 继续。
+
+## 2026-12-18 · GOAL-022 议题协议草案呈审
+
+[D-004](GOAL-022-open-issue-continuity/01-decision/D-004-design.md) 登记作者设计授权。S1 已验收，S2 已完成，S3 [协议草案](GOAL-022-open-issue-continuity/attachments/issue-protocol-draft.md) 待审。I-007 open，Root R3 继续。
+
+## 2026-12-18 · GOAL-022 收缩研究范围
+
+[D-003](GOAL-022-open-issue-continuity/01-decision/D-003-scope.md) 依作者澄清将验收收缩为两种显式引用与按需召回。三稿及澄清已核，I-003 verified。[助手回应](GOAL-022-open-issue-continuity/attachments/r/reply-1.md)已归档，S1 进行中。
+
+## 2026-12-18 · GOAL-022 进入 S1
+
+作者验收 S0。[D-002](GOAL-022-open-issue-continuity/01-decision/D-002-research.md) 确认三方首轮独立研究及各自直接归档权限。I-002 verified，I-003 collecting。Root R3 继续进行。
+
+## 2026-12-18 · GOAL-022 研究立项
+
+Root R3 新增 [GOAL-022](GOAL-022-open-issue-continuity/00-meta.md)，独立研究 #48。[共同入口](GOAL-022-open-issue-continuity/attachments/README.md)与两案材料已备，draft，待作者审阅 S0。GOAL-021 保持 done。
 
 ## 2026-12-18 · GOAL-021 完成 S7
 
@@ -513,14 +549,15 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 ├── GOAL-018-host-wait-and-audit-config       [done]  宿主原生目标待答停止与独立审计 CLI 项目配置  progress 100%（S1～S4完成，v0.15.0正式发布）
 ├── GOAL-019-independent-audit-lifecycle      [done] 独立审计与探索子代理的运行边界修正及发布 progress 100%（S1～S4完成，v0.15.1正式发布）
 ├── GOAL-020-goal-drift-detection            [done] 父子目标漂移的漏审根因、防护与发布 progress 100%（S1～S4完成，v0.16.0正式验收）
-└── GOAL-021-framework-boundaries  [done] 框架职责边界研究、修订与正式交付
+├── GOAL-021-framework-boundaries  [done] 框架职责边界研究、修订与正式交付
+└── GOAL-022-open-issue-continuity  [active] 目标与议题的显式引用及按需上下文召回研究
 ```
 
 ## 状态表
 
 | id | title | parent | status | progress | updated |
 |----|-------|--------|--------|----------|---------|
-| GOAL-001-methodology-skills-feedback-evolution | 真实项目反馈驱动的协议与 Skills 演进 | null | active | 67% | 2026-12-17 |
+| GOAL-001-methodology-skills-feedback-evolution | 真实项目反馈驱动的协议与 Skills 演进 | null | active | 67% | 2026-12-18 |
 | GOAL-002-codex-skills-entry | 添加 Codex 可用的 Skills 入口 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-07-31 |
 | GOAL-003-consumer-governance-ergonomics | 修复消费仓门禁与长流程治理摩擦 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-08-04 |
 | GOAL-004-frozen-web-asset-retirement | 移除冻结 Web 资产并挂起 VP-003 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-08-04 |
@@ -541,13 +578,14 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 | GOAL-019-independent-audit-lifecycle | 独立审计与探索子代理的运行边界修正及发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-13 |
 | GOAL-020-goal-drift-detection | 父子目标漂移的漏审根因、防护与发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-16 |
 | GOAL-021-framework-boundaries | 框架职责边界研究、修订与正式交付 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-12-18 |
+| GOAL-022-open-issue-continuity | 目标与议题的显式引用及按需上下文召回研究 | GOAL-001-methodology-skills-feedback-evolution | active | — | 2026-12-18 |
 
 ## 编号
 
 | 项 | 值 |
 |----|-----|
-| 最大编号 | 021 |
-| 下一可用 | **GOAL-022** |
+| 最大编号 | 022 |
+| 下一可用 | **GOAL-023** |
 | 规则 | 区内单调不复用；不嵌工作区号 |
 
 ## 跨区指针（非本区状态）

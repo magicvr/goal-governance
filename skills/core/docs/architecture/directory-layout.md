@@ -2,9 +2,9 @@
 title: 目录布局
 status: active
 created: 2026-07-18
-updated: 2026-11-03
+updated: 2026-12-18
 parent: null
-version: 0.8.0
+version: 0.9.0
 ---
 
 # 目录布局
@@ -30,6 +30,7 @@ goal-governance/
 │   │       ├── goal-tree.md       # 本工作区目标树与状态总览
 │   │       ├── GOAL-001-.../      # 目标（平铺，无嵌套）
 │   │       └── GOAL-00N-.../
+│   ├── issues/YYYY-MM/<slug>/issue.md  # 可选，项目自有，见 governance-guide §4a
 │   ├── shared-materials/      # 工作区外的资料候选库存
 │   ├── templates/
 │   │   ├── README.md            # 核心模板层说明

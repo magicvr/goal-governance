@@ -108,6 +108,7 @@ def should_exclude(relative: Path) -> bool:
     if (
         "docs/workspaces/workspace-" in joined
         or "docs/workspace-" in joined
+        or "/docs/issues/" in f"/{joined.casefold()}/"
         or joined.startswith("web/")
         or joined.startswith("artifacts/")
     ):

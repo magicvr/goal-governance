@@ -2,9 +2,9 @@
 title: Changelog
 status: active
 created: 2026-07-20
-updated: 2026-12-17
+updated: 2026-12-18
 parent: null
-version: 0.2.2
+version: 0.2.3
 ---
 
 # Changelog
@@ -14,6 +14,11 @@ version: 0.2.2
 ## Unreleased
 
 （空）
+
+## 0.18.0 - 2026-12-18
+
+- [治理指南 §4a](docs/architecture/governance-guide.md#issue-refs) 增加可选的仓内议题约定。目标和议题都可以用 `issue_refs` 单向引用已有议题，按当前问题选择读取深度。现有项目无需迁移。
+- 目标模板提供引用入口。发行包排除生产仓议题，消费仓保留自有议题和扩展字段。消费协议仍为 0.1.0。
 
 ## 0.17.0 - 2026-12-17
 

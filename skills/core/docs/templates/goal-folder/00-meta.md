@@ -4,8 +4,8 @@ title: 优化项目 README 文档结构
 status: active
 parent: GOAL-040-docs-quality
 created: 2026-03-01
-updated: 2026-11-16
-version: 0.4.0
+updated: 2026-12-18
+version: 0.5.0
 progress: 50%
 ---
 
@@ -14,6 +14,8 @@ progress: 50%
 ## 概述
 
 整理根目录 README：补齐快速开始、目录说明与贡献约定，让新人 10 分钟内能跑通并知道文档在哪。
+
+> 可选议题引用见 `{governance_root}/architecture/governance-guide.md` §4a。在 frontmatter 按需写一行 `issue_refs`，无引用时省略。多条引用可在这里简述用途，例如“交稿看甲，判断是否已读再看乙”。
 
 ## 成功标准
 
