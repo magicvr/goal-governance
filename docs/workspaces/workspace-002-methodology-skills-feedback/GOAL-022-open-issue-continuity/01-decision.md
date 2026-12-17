@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.2.4
+version: 0.2.5
 ---
 
 # 决策与信息需求 · GOAL-022
@@ -21,6 +21,8 @@ version: 0.2.4
 
 [D-005 · 验收协议草案并授权最小实施](01-decision/D-005-implementation.md)（2026-12-18）
 
+[D-006 · 验收 S4 并授权 S5 独立交叉审计](01-decision/D-006-cross.md)（2026-12-18）
+
 ## 信息需求
 
 | ID | 问题 | 级别 | 影响门禁 | 最晚需要阶段 | 验证或收集动作 | 状态 | 延期或复核 | 证据或结论 |
@@ -34,6 +36,6 @@ version: 0.2.4
 | I-007 | 作者是否验收研究成果，如何处置草案？ | required | S3 验收及关门 | S3 退出前 | 核对作者对呈审版本的明确意见与授权范围 | verified | 授权变化时 | [D-005](01-decision/D-005-implementation.md) 作者验收草案并授权实施 |
 | I-008 | 消费文件是否保留，生产资料是否隔离？ | required | 候选隔离 | S4 退出前 | 安装升级、回滚、适用卸载、镜像与两包核验 | verified | 受管面变化时 | [E-009](02-execution/E-009-candidate.md) 双根保留与两包隔离 |
 | I-009 | 引用边界与协议兼容性如何？ | required | 候选兼容 | S4 退出前 | 核语法示例、路径、扩展字段、分发与 0.1.0 | verified | 消费方式变化时 | [E-009](02-execution/E-009-candidate.md) 文档约定、示例及 0.1.0 兼容 |
-| I-010 | 是否放行独立审计？ | required | S5 进入 | 派发前 | 核作者后续明确指令 | open | 呈审后复核 | 本轮止于 self |
+| I-010 | 是否放行独立审计？ | required | S5 进入 | 派发前 | 核作者后续明确指令 | verified | 授权变化时复核 | [D-006](01-decision/D-006-cross.md) 作者验收 S4 并授权 S5 |
 
 I-004～I-006 按 [D-003](01-decision/D-003-scope.md) 收缩，原问题及状态可查该决定中的历史版本。[D-004](01-decision/D-004-design.md) 进一步限定为设计研究，验证结论不延伸到工具运行。新增有界实验、证据冲突或接受残余按 P-004 处理。
