@@ -2,11 +2,11 @@
 id: GOAL-022-open-issue-continuity
 doc: audit
 title: 审计记录 · GOAL-022
-status: draft
+status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.1.0
+version: 0.1.1
 ---
 
 # 审计记录 · GOAL-022
