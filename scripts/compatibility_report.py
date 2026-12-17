@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Generate a reproducible Skills consumer compatibility report.
 
-The canonical compatibility matrix is an evidence ledger, not a second protocol
-source. This tool validates its relationship to the canonical contract and
-records every uncovered required runtime cell explicitly.
+Validate the protocol and deterministic installation surfaces. Host observations
+are independent research evidence and are never inferred from this report.
 """
 
 from __future__ import annotations
@@ -27,10 +26,9 @@ CONTRACT_NAME = "skills-consumer-contract.json"
 CONTRACT_SCHEMA_NAME = "skills-consumer-contract.schema.json"
 MATRIX_NAME = "skills-consumer-compatibility-matrix.json"
 MATRIX_SCHEMA_NAME = "skills-consumer-compatibility-matrix.schema.json"
-RUNTIME_EVIDENCE_SCHEMA_NAME = "runtime-evidence.schema.json"
 MATRIX_SCHEMA_ID = (
     "https://github.com/magicvr/goal-governance/schema/"
-    "skills-consumer-compatibility-matrix/v1"
+    "skills-consumer-compatibility-matrix/v2"
 )
 SEMVER_RE = re.compile(
     r"^(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)\."
@@ -228,21 +226,48 @@ def _validate_negative_fixture(
         raise ValidationError(f"matrix negative fixture has unknown kind: {kind!r}")
 
 
-def _entrypoint_map(consumer: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    entries = consumer.get("entrypoints")
-    if not isinstance(entries, list):
-        raise ValidationError(f"consumer {consumer.get('id')!r} lacks entrypoints")
-    result: dict[str, dict[str, Any]] = {}
-    for entry in entries:
-        if not isinstance(entry, dict):
-            raise ValidationError(f"consumer {consumer.get('id')!r} has invalid entrypoint")
-        name = entry.get("name")
-        if not isinstance(name, str) or not name:
-            raise ValidationError(f"consumer {consumer.get('id')!r} has unnamed entrypoint")
-        if name in result:
-            raise ValidationError(f"consumer {consumer.get('id')!r} duplicates {name!r}")
-        result[name] = entry
-    return result
+# File entrypoints are packaged from these sources, one per adapter and role.
+INSTALL_SOURCES = {
+    "claude-code-cli": "claude/skills/{}/SKILL.md",
+    "grok-build-cli": "grok/skills/{}/SKILL.md",
+    "github-copilot-cli": "copilot/prompts/{}.md",
+    "codex-cli": "codex/skills/{}/SKILL.md",
+}
+PROMPTS = {
+    "govern": "00-govern-orchestrator.md",
+    "audit": "05-independent-audit.md",
+    "vision": "06-vision-orchestrator.md",
+    "vision-audit": "07-independent-vision-review.md",
+}
+
+
+def _installation_coverage(root: Path, matrix: dict[str, Any]) -> dict[str, Any]:
+    consumers, uncovered = [], []
+    for consumer in matrix["consumers"]:
+        adapter = consumer["id"]
+        entries = []
+        for name in consumer["entrypoints"]:
+            path = "skills/install/" + INSTALL_SOURCES[adapter].format(name)
+            source = root / path
+            entry = {"name": name, "path": path}
+            if not source.is_file():
+                status = "missing-source"
+            else:
+                source = _repo_path(root, path, "installation source")
+                entry["sha256"] = _sha256(source)
+                status = ("source-checked" if PROMPTS[name] in source.read_text(encoding="utf-8")
+                          else "wrong-prompt")
+            entry["status"] = status
+            if status != "source-checked":
+                uncovered.append({"consumer": adapter, "entrypoint": name, "status": status})
+            entries.append(entry)
+        consumers.append({**consumer, "entrypoints": entries})
+    return {
+        "scope": "installation-sources",
+        "requiredEntrypoints": matrix["requiredEntrypoints"],
+        "consumers": consumers,
+        "uncovered": uncovered,
+    }
 
 
 def _validate_runtime_evidence(
@@ -382,7 +407,6 @@ def validate_inputs(
     if matrix_protocol.get("current") != protocol.get("version"):
         raise ValidationError("matrix current protocol differs from canonical contract")
     current_protocol = _semver_core(protocol.get("version"), "contract protocol.version")
-    current_protocol_text = str(protocol.get("version"))
     first_supported = _semver_core(
         baseline.get("firstSupportedProtocol"), "supportBaseline.firstSupportedProtocol"
     )
@@ -435,23 +459,16 @@ def validate_inputs(
     }
     if set(adapters_by_id) != host_consumer_ids:
         raise ValidationError("matrix host adapters must exactly match canonical adapters")
-    allowed_statuses = {
-        "pending-runtime-validation",
-        "runtime-verified",
-        "blocked",
-        "pending-ci-replay",
-        "automated-verified",
-        "not-applicable",
-    }
-    runtime_schema = _read_json(
-        root / "docs" / "contracts" / RUNTIME_EVIDENCE_SCHEMA_NAME
-    )
-    try:
-        Draft202012Validator.check_schema(runtime_schema)
-    except SchemaError as error:
-        raise ValidationError(
-            f"invalid runtime evidence schema: {error.message}"
-        ) from error
+    if set(adapters_by_id) != set(INSTALL_SOURCES) or set(consumer_ids) != set(INSTALL_SOURCES):
+        raise ValidationError("all four installation adapters are required")
+    if required_entrypoints != list(PROMPTS):
+        raise ValidationError("required governance entrypoints differ")
+    channels = contract.get("deliveryChannels", [])
+    if (matrix.get("deliveryChannels") != channels
+            or sorted(item["channel"] for item in channels) != ["files", "mcp"]
+            or any(set(item["entrypoints"]) != set(PROMPTS)
+                   or set(item["evidenceLevels"]) != {"L1", "L2"} for item in channels)):
+        raise ValidationError("delivery channels differ from deterministic contract")
     adapter_list = list(adapters_by_id.values())
     negative_paths: list[str] = []
     for fixture in negative_fixtures:
@@ -472,50 +489,18 @@ def validate_inputs(
             raise ValidationError(f"{adapter_id} protocol range differs from canonical contract")
         if consumer.get("supportCommitment") != adapter.get("supportCommitment"):
             raise ValidationError(f"{adapter_id} commitment differs from canonical contract")
-        if consumer.get("contractVerificationStatus") != adapter.get("verificationStatus"):
-            raise ValidationError(
-                f"{adapter_id} contract verification status differs from canonical contract"
-            )
+        if adapter["verificationStatus"] != "unverified":
+            raise ValidationError("release declarations cannot assert host runtime verification")
         if not _range_contains(
             consumer.get("supportsProtocol"),
             current_protocol,
             f"consumer {adapter_id} supportsProtocol",
         ):
             raise ValidationError(f"{adapter_id} does not support the current protocol")
-        entrypoints = _entrypoint_map(consumer)
-        expected = adapter.get("entrypoints")
-        if set(entrypoints) != set(expected if isinstance(expected, list) else []):
-            raise ValidationError(f"{adapter_id} entrypoints differ from canonical contract")
-        for name, entry in entrypoints.items():
-            status = entry.get("status")
-            if status not in allowed_statuses:
-                raise ValidationError(f"{adapter_id}/{name} has invalid status {status!r}")
-            if not isinstance(entry.get("evidence"), list):
-                raise ValidationError(f"{adapter_id}/{name} evidence must be an array")
-            for evidence_path in entry["evidence"]:
-                resolved_evidence = _repo_path(
-                    root,
-                    evidence_path,
-                    f"{adapter_id}/{name} evidence",
-                    directory_ok=True,
-                )
-                if resolved_evidence.suffix.lower() == ".json":
-                    _validate_runtime_evidence(
-                        root,
-                        resolved_evidence,
-                        runtime_schema,
-                        adapter_id,
-                        name,
-                        current_protocol_text,
-                    )
-            if status in {"runtime-verified", "automated-verified"} and not entry["evidence"]:
-                raise ValidationError(f"{adapter_id}/{name} verified status requires evidence")
-            if status == "runtime-verified" and not any(
-                str(path).lower().endswith(".json") for path in entry["evidence"]
-            ):
-                raise ValidationError(
-                    f"{adapter_id}/{name} runtime-verified status requires machine-readable JSON evidence"
-                )
+        if (adapter["entrypoints"] != required_entrypoints
+                or consumer["entrypoints"] != required_entrypoints):
+            raise ValidationError(f"{adapter_id} entrypoints differ from required contract")
+
 
 def generate_report(root: Path = REPO_ROOT) -> dict[str, Any]:
     root = root.resolve()
@@ -535,22 +520,13 @@ def generate_report(root: Path = REPO_ROOT) -> dict[str, Any]:
         raise ValidationError("compatibility report requires a readable Git commit")
     mirrors = _mirror_records(root)
     mirror_ok = all(record["matches"] for record in mirrors)
-    uncovered: list[dict[str, str]] = []
-    for consumer in matrix["consumers"]:
-        assert isinstance(consumer, dict)
-        for name, entry in _entrypoint_map(consumer).items():
-            status = str(entry["status"])
-            if status not in {"runtime-verified", "automated-verified", "not-applicable"}:
-                uncovered.append(
-                    {
-                        "consumer": str(consumer["id"]),
-                        "entrypoint": name,
-                        "status": status,
-                    }
-                )
+    coverage = _installation_coverage(root, matrix)
+    coverage["status"] = (
+        "ready-for-release-evidence" if mirror_ok and not coverage["uncovered"] else "pending"
+    )
     return {
         "reportFormat": "goal-governance.compatibility-report",
-        "reportFormatVersion": "1.0.0",
+        "reportFormatVersion": "2.0.0",
         "generatedAt": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "source": {
             "commit": commit,
@@ -570,12 +546,7 @@ def generate_report(root: Path = REPO_ROOT) -> dict[str, Any]:
             "previousProtocolStatus": matrix["protocol"]["previousStatus"],
         },
         "mirrorVerification": {"passed": mirror_ok, "files": mirrors},
-        "coverage": {
-            "status": "ready-for-release-evidence" if mirror_ok and not uncovered else "pending",
-            "requiredEntrypoints": matrix["requiredEntrypoints"],
-            "consumers": matrix["consumers"],
-            "uncovered": uncovered,
-        },
+        "coverage": coverage,
     }
 
 
@@ -601,7 +572,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--require-ready",
         action="store_true",
-        help="fail unless every required matrix cell is verified",
+        help="require valid installation sources and matching mirrors",
     )
     args = parser.parse_args(argv)
     try:
@@ -616,7 +587,7 @@ def main(argv: list[str] | None = None) -> int:
         print("compatibility report failed: canonical/mirror drift", file=sys.stderr)
         return 1
     if args.require_ready and report["coverage"]["status"] != "ready-for-release-evidence":
-        print("compatibility report failed: required runtime cells remain uncovered", file=sys.stderr)
+        print("compatibility report failed: installation coverage or mirror validation failed", file=sys.stderr)
         return 1
     return 0
 

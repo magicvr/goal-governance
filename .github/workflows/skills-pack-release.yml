@@ -81,12 +81,8 @@ jobs:
       - name: Install check dependencies
         run: python -m pip install -r scripts/requirements.txt
 
-      # M-001 (A-016): the L3 host-evidence ledger must match the current tree
-      # before anything ships; a stale behavior source fails the pack job.
-      - name: Evidence consistency gate (M-001)
-        run: |
-          python scripts/capture_runtime_evidence.py --check \
-            --evidence-dir docs/releases/runtime/v0.16.0
+      - name: Validate deterministic installation surfaces
+        run: python scripts/compatibility_report.py --require-ready
 
       - name: Run pack unit tests
         run: |
@@ -197,6 +193,9 @@ jobs:
         with:
           name: ${{ needs.pack.outputs.artifact_name }}
           path: ${{ env.ASSET_DIR }}/pack-out
+
+      - name: Verify downloaded archives and bootstrap against tag
+        run: python scripts/verify_release_assets.py "$ASSET_DIR/pack-out" "$GITHUB_REF_NAME"
 
       # VP-004 R4: MCP server ships as a GHCR Docker image on the SAME tag and
       # version as the File assets (same workflow run, after the hard evidence

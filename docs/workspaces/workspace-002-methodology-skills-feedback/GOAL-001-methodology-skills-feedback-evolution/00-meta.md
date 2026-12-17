@@ -7,8 +7,8 @@ plan_refs: VP-002-methodology-skills-feedback-evolution
 primary_plan: VP-002-methodology-skills-feedback-evolution
 serves_summary: delivery Root；服务 VP-002 / vision-goal-governance@0.2.0；承接真实项目与消费方反馈修正协议与 Skills
 created: 2026-07-31
-updated: 2026-11-16
-version: 0.14.47
+updated: 2026-12-17
+version: 0.14.49
 progress: 67%
 ---
 
@@ -91,6 +91,7 @@ progress: 67%
 | [GOAL-018-host-wait-and-audit-config](../GOAL-018-host-wait-and-audit-config/00-meta.md) | 宿主原生目标待答停止与独立审计 CLI 项目配置 | done |
 | [GOAL-019-independent-audit-lifecycle](../GOAL-019-independent-audit-lifecycle/00-meta.md) | 独立审计与探索子代理的运行边界修正及发布 | done |
 | [GOAL-020-goal-drift-detection](../GOAL-020-goal-drift-detection/00-meta.md) | 父子目标漂移的漏审根因、防护与发布 | done |
+| [GOAL-021-framework-boundaries](../GOAL-021-framework-boundaries/00-meta.md) | 治理框架职责边界、规则复杂性与长期维护成本研究 | active |
 
 ## 备注
 

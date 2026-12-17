@@ -2,7 +2,7 @@
 title: 提示词 · 更新执行进度
 status: active
 created: 2026-07-18
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 0.9.0
 role: primitive
@@ -33,12 +33,6 @@ role: primitive
 
 # 任务
 在 `02-execution/` 创建下一条 `E-NNN-<slug>.md` **已发生事实**并更新 `02-execution.md` 索引；完成检查点时更新其标记并确定性重算派生 progress，status 仅按治理事实更新；同步 goal-tree。
-
-# 待答与阻塞记录
-
-执行 `{governance_root}/architecture/principles.md#user-input-wait` 的 UI-01～UI-06：实际调用同步卡片并等待，需要时组合符合工具契约的宿主原生 `/goal` 停止能力；空返回/取消等均未答，不代选、不继续任务。停止的是宿主执行，不因等待自动改治理 Goal blocked/active、执行索引、goal-tree 或父级投影，不新增暂停流水。其他真实交付阻塞仍按原治理规则处理。
-
-会话保留原题/选项、实际返回与恢复条件即可，无需另次确认；仅交接或必需治理证据才在已有位置保留一次最小记录，实际决策与信息变化按正常规则登记。真实答复逐题核对后复核全部门禁/其他阻塞再继续；无原生停止能力时明确报告并提示用户暂停/中断，不能以写盘代替。独立审计不借本原语越权，写盘失败仍不越过未答门禁。
 
 # 用户输入（缺项先确认）
 - 目标 ID / 路径：

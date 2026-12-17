@@ -70,41 +70,8 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(REPO_ROOT / relative, destination)
 
-        copied: set[str] = set()
-
-        def copy_repository_path(value: str) -> None:
-            if value in copied:
-                return
-            source = REPO_ROOT / value
-            destination = root / value
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            if source.is_dir():
-                shutil.copytree(source, destination, dirs_exist_ok=True)
-            elif source.is_file():
-                shutil.copy2(source, destination)
-            copied.add(value)
-
-        matrix = json.loads(
-            (root / "docs/contracts/skills-consumer-compatibility-matrix.json").read_text(
-                encoding="utf-8"
-            )
-        )
-        for consumer in matrix["consumers"]:
-            for entrypoint in consumer["entrypoints"]:
-                for evidence in entrypoint["evidence"]:
-                    copy_repository_path(evidence)
-                    source = REPO_ROOT / evidence
-                    if source.suffix.lower() != ".json":
-                        continue
-                    payload = json.loads(source.read_text(encoding="utf-8"))
-                    if payload.get("format") != "goal-governance.host-runtime-evidence":
-                        continue
-                    for behavior_source in payload["behaviorSources"]:
-                        copy_repository_path(behavior_source["path"])
-                    for label in ("stdout", "stderr"):
-                        copy_repository_path(payload["result"][f"{label}Path"])
-                    for screenshot in payload["artifacts"]["screenshots"]:
-                        copy_repository_path(screenshot)
+        shutil.copytree(REPO_ROOT / "skills/install", root / "skills/install")
+        self.assertFalse((root / "docs/releases/runtime").exists())
 
     def _init_contract_repo(self, root: Path) -> None:
         self._git(root, "init")
@@ -186,7 +153,7 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
         matrix["candidateRevision"] = candidate_revision
         return value
 
-    def test_compatibility_report_tracks_uncovered_candidate_runtime_cells(self) -> None:
+    def test_compatibility_report_checks_each_installation_source(self) -> None:
         with tempfile.TemporaryDirectory(prefix="gg-compatibility-report-") as tmp:
             output = Path(tmp) / "compatibility.json"
             proc = self._run(COMPATIBILITY, "--output", str(output))
@@ -200,30 +167,16 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             report["matrix"]["previousProtocolStatus"],
             "not-applicable-first-supported-protocol",
         )
-        self.assertEqual(report["matrix"]["candidateRevision"], "v0.16.0")
-        uncovered = {
-            (cell["consumer"], cell["entrypoint"])
-            for cell in report["coverage"]["uncovered"]
-        }
-        # GOAL-008 S6: the release gate must fail closed while any required cell
-        # lacks fresh pass evidence. The expected uncovered set is derived from
-        # the matrix itself so a legitimate recapture does not silently pass and
-        # a blocked cell cannot be forgotten.
-        expected_uncovered = {
-            (consumer["id"], entry["name"])
-            for consumer in report["coverage"]["consumers"]
-            for entry in consumer["entrypoints"]
-            if entry["status"] not in {"runtime-verified", "automated-verified"}
-        }
-        self.assertEqual(uncovered, expected_uncovered)
-        self.assertEqual(
-            {consumer["id"] for consumer in report["coverage"]["consumers"]},
-            {"claude-code-cli", "grok-build-cli", "github-copilot-cli"},
-        )
-        self.assertEqual(
-            report["coverage"]["status"],
-            "ready-for-release-evidence" if not uncovered else "pending",
-        )
+        self.assertEqual(report["matrix"]["candidateRevision"], "v0.17.0")
+        coverage = report["coverage"]
+        self.assertEqual(coverage["scope"], "installation-sources")
+        self.assertEqual(coverage["uncovered"], [])
+        self.assertEqual(coverage["status"], "ready-for-release-evidence")
+        self.assertEqual({c["id"] for c in coverage["consumers"]}, set(compatibility_report.INSTALL_SOURCES))
+        for consumer in coverage["consumers"]:
+            for entry in consumer["entrypoints"]:
+                self.assertEqual(entry["status"], "source-checked")
+                self.assertRegex(entry["sha256"], "^[0-9a-f]{64}$")
 
     def test_compatibility_report_uses_supplied_root_for_mirrors(self) -> None:
         with tempfile.TemporaryDirectory(prefix="gg-compatibility-root-") as tmp:
@@ -252,22 +205,24 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
         with self.assertRaises(compatibility_report.ValidationError):
             compatibility_report.validate_inputs(contract, matrix, REPO_ROOT)
 
-    def test_compatibility_report_rejects_evidence_path_escape(self) -> None:
-        contract = json.loads(
-            (REPO_ROOT / "docs/contracts/skills-consumer-contract.json").read_text(
-                encoding="utf-8"
-            )
-        )
-        matrix = json.loads(
-            (REPO_ROOT / "docs/contracts/skills-consumer-compatibility-matrix.json").read_text(
-                encoding="utf-8"
-            )
-        )
-        matrix["consumers"][0]["entrypoints"][0]["evidence"] = ["../outside.txt"]
-        with self.assertRaisesRegex(
-            compatibility_report.ValidationError, "must not escape"
-        ):
-            compatibility_report.validate_inputs(contract, matrix, REPO_ROOT)
+    def test_release_rejects_fabricated_verification_and_incomplete_adapters(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._copy_contract_surfaces(root)
+            path = root / "docs/contracts/skills-consumer-compatibility-matrix.json"
+            matrix = json.loads(path.read_text(encoding="utf-8"))
+            for change in ("claim", "missing", "protocol"):
+                with self.subTest(change=change):
+                    value = deepcopy(matrix)
+                    if change == "claim":
+                        value["consumers"][0]["status"] = "runtime-verified"
+                    elif change == "missing":
+                        value["consumers"].pop()
+                    else:
+                        value["protocol"]["current"] = "0.2.0"
+                    path.write_text(json.dumps(value), encoding="utf-8")
+                    with self.assertRaisesRegex(compatibility_report.ValidationError, "schema|adapters|protocol"):
+                        compatibility_report.generate_report(root)
 
     def test_rehearsal_evidence_never_claims_a_release(self) -> None:
         with tempfile.TemporaryDirectory(prefix="gg-release-evidence-") as tmp:
@@ -279,7 +234,7 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
         self.assertIsNone(evidence["source"]["annotatedTag"])
         self.assertIsNone(evidence["source"]["tagObject"])
         self.assertEqual(evidence["protocol"]["version"], "0.1.0")
-        self.assertEqual(evidence["protocol"]["candidateRevision"], "v0.16.0")
+        self.assertEqual(evidence["protocol"]["candidateRevision"], "v0.17.0")
         self.assertIn("checksPassed", evidence)
         schema = json.loads(
             (REPO_ROOT / "docs/releases/release-evidence.schema.json").read_text(
@@ -347,11 +302,6 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
                 matrix_path = root / relative
                 matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
                 matrix["candidateRevision"] = "v1.2.3"
-                for consumer in matrix["consumers"]:
-                    if consumer["id"] == "claude-code-cli":
-                        consumer["entrypoints"][0]["status"] = (
-                            "pending-runtime-validation"
-                        )
                 matrix_path.write_text(
                     json.dumps(matrix, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8",
@@ -362,8 +312,14 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
                 REPO_ROOT / "docs/releases/release-evidence.schema.json",
                 schema_dir / "release-evidence.schema.json",
             )
+            (root / "skills/install/codex/skills/govern/SKILL.md").write_text(
+                "05-independent-audit.md", encoding="utf-8"
+            )
             self._init_release_repo(root)
             report = compatibility_report.generate_report(root)
+            self.assertEqual(report["coverage"]["uncovered"], [
+                {"consumer": "codex-cli", "entrypoint": "govern", "status": "wrong-prompt"},
+            ])
             with self.assertRaisesRegex(
                 release_evidence.ReleaseEvidenceError,
                 "complete compatibility coverage",
@@ -642,7 +598,7 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             {
                 "consumer": "claude-code-cli",
                 "entrypoint": "govern",
-                "status": "pending-runtime-validation",
+                "status": "missing-source",
             }
         ]
         with self.assertRaisesRegex(

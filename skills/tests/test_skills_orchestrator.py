@@ -41,9 +41,6 @@ INSTALL_PS1 = SKILLS_ROOT / "install.ps1"
 INSTALL_PS1_ISOLATED = SKILLS_ROOT / "tests" / "test_install_ps1_isolated.ps1"
 README = SKILLS_ROOT / "README.md"
 CORE_TEMPLATES = SKILLS_ROOT.parent / "docs" / "templates" / "goal-folder"
-# Recaptured evidence keeps the capture date in its filename; assert the shape
-# (not a frozen month) so a legitimate recapture does not silently break the gate.
-EVIDENCE_DATED_RE = r"-\d{4}-\d{2}-\d{2}(?:-r\d+)?\.json$"
 # GOAL-022: package distribution mirror is core/docs/templates (not skills/templates)
 SKILLS_TEMPLATES = SKILLS_ROOT / "core" / "docs" / "templates" / "goal-folder"
 CORE_WORKSPACE_TEMPLATE = SKILLS_ROOT.parent / "docs" / "templates" / "workspace-context.md"
@@ -59,7 +56,7 @@ CONTRACT_SCHEMA_ID = (
 )
 MATRIX_SCHEMA_ID = (
     "https://github.com/magicvr/goal-governance/schema/"
-    "skills-consumer-compatibility-matrix/v1"
+    "skills-consumer-compatibility-matrix/v2"
 )
 RUNTIME_EVIDENCE_SCHEMA_ID = (
     "https://github.com/magicvr/goal-governance/schema/runtime-evidence/v1"
@@ -609,7 +606,7 @@ class TestSkillsOrchestratorPackage(unittest.TestCase):
         self.assertEqual(len(by_id), len(adapters), msg="adapter ids must be unique")
         self.assertEqual(
             set(by_id),
-            {"claude-code-cli", "grok-build-cli", "github-copilot-cli"},
+            {"claude-code-cli", "grok-build-cli", "github-copilot-cli", "codex-cli"},
         )
         self.assertEqual(by_id["claude-code-cli"]["supportCommitment"], "committed")
         self.assertEqual(
@@ -624,17 +621,10 @@ class TestSkillsOrchestratorPackage(unittest.TestCase):
             self.assertEqual(
                 adapter["entrypoints"], ["govern", "audit", "vision", "vision-audit"]
             )
-        self.assertEqual(by_id["claude-code-cli"]["verificationStatus"], "verified")
-        self.assertEqual(by_id["grok-build-cli"]["verificationStatus"], "verified")
-        # GOAL-008 S6 / GOAL-010: copilot was blocked during the first v0.13.3
-        # recapture attempt (stale BYOK model) and re-verified after the provider
-        # mapping was updated; the adapter stays verified against the v0.13.4
-        # captures once the recapture for that candidate is complete.
-        self.assertEqual(by_id["github-copilot-cli"]["verificationStatus"], "verified")
-        self.assertNotIn("web-readonly-parser", by_id)
+            self.assertEqual(adapter["verificationStatus"], "unverified")
+            self.assertEqual(adapter["supportCommitment"], "committed")
 
-    def test_candidate_compatibility_matrix_keeps_runtime_coverage_explicit(self) -> None:
-        """Verified host cells and remaining candidate gaps must stay distinct."""
+    def test_distribution_matrix_declares_installation_support(self) -> None:
         schema = self._load_json(
             CORE_CONTRACTS / "skills-consumer-compatibility-matrix.schema.json"
         )
@@ -649,7 +639,7 @@ class TestSkillsOrchestratorPackage(unittest.TestCase):
         self.assertEqual(runtime_schema["$id"], RUNTIME_EVIDENCE_SCHEMA_ID)
         self.assertEqual(matrix["schemaId"], MATRIX_SCHEMA_ID)
         self.assertEqual(matrix["format"], "goal-governance.skills-consumer-compatibility-matrix")
-        self.assertEqual(matrix["candidateRevision"], "v0.16.0")
+        self.assertEqual(matrix["candidateRevision"], "v0.17.0")
         self.assertEqual(matrix["canonicalContractPath"], "docs/contracts/skills-consumer-contract.json")
         self.assertEqual(matrix["protocol"]["current"], manifest["protocol"]["version"])
         self.assertIsNone(matrix["protocol"]["previous"])
@@ -681,40 +671,15 @@ class TestSkillsOrchestratorPackage(unittest.TestCase):
                 "claude-code-cli",
                 "grok-build-cli",
                 "github-copilot-cli",
+                "codex-cli",
             },
         )
-        self.assertEqual(consumers["claude-code-cli"]["host"]["version"], "2.1.323")
-        self.assertEqual(consumers["grok-build-cli"]["host"]["version"], "1.0.77 (50ca579fa996)")
-        self.assertEqual(consumers["github-copilot-cli"]["host"]["version"], "1.0.110")
-        self.assertEqual(consumers["github-copilot-cli"]["host"]["product"], "GitHub Copilot CLI")
-        adapters_by_id = {adapter["id"]: adapter for adapter in manifest["adapters"]}
-        # GOAL-013 S3: fresh entry/ledger captures for this working tree.
-        # Runtime entry coverage does not establish all user-card behaviors.
-        for consumer_id in (
-            "claude-code-cli",
-            "grok-build-cli",
-            "github-copilot-cli",
-        ):
-            entrypoints = {
-                entry["name"]: entry for entry in consumers[consumer_id]["entrypoints"]
-            }
-            self.assertEqual(
-                consumers[consumer_id]["contractVerificationStatus"],
-                adapters_by_id[consumer_id]["verificationStatus"],
-            )
-            self.assertEqual(set(entrypoints), {"govern", "audit", "vision", "vision-audit"})
-            for name in ("govern", "audit", "vision", "vision-audit"):
-                entry = entrypoints[name]
-                self.assertEqual(entry["status"], "runtime-verified")
-                self.assertTrue(entry["evidence"])
-                for path in entry["evidence"]:
-                    self.assertTrue((SKILLS_ROOT.parent / path).is_file(), msg=path)
-                    self.assertRegex(path, EVIDENCE_DATED_RE)
-                    self.assertIn(f"v0.16.0/{consumer_id}-{name}-", path.replace("\\", "/"))
-            vision = entrypoints["vision"]
-            self.assertIn("vision", vision["evidence"][0])
-            vision_audit = entrypoints["vision-audit"]
-            self.assertIn("vision-audit", vision_audit["evidence"][0])
+        for adapter in manifest["adapters"]:
+            consumer = consumers[adapter["id"]]
+            self.assertEqual(consumer["entrypoints"], matrix["requiredEntrypoints"])
+            self.assertEqual(consumer["supportsProtocol"], adapter["supportsProtocol"])
+            self.assertEqual(consumer["supportCommitment"], "committed")
+        self.assertEqual(matrix["deliveryChannels"], manifest["deliveryChannels"])
 
     def test_installers_ship_without_utf8_bom(self) -> None:
         """GOAL-008 S6: a BOM breaks `install.sh`'s shebang when downloaded.

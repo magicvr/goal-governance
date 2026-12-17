@@ -2,7 +2,7 @@
 title: AGENTS 模板 · 目标治理 AI 规则
 status: active
 created: 2026-07-18
-updated: 2026-10-26
+updated: 2026-12-17
 parent: null
 version: 0.14.0
 ---
@@ -119,7 +119,7 @@ Skills 与核心方法论**同级必备**：缺 `{{GOVERNANCE_ROOT}}/architectur
 - 小目标可合并审视步骤；不得省略可验证事实与关门前结论。
 - 实施事实 ≠ 实施流水账；审计须能指回证据。
 - 长流程默认在方案冻结、独立验证切片、required finding 闭合、关门前验证后创建 Git checkpoint；只暂存显式 owned paths，禁止 `git add -A`。用户可在任务开始时禁用；验证失败、路径含既有用户改动或 commit 失败时 fail closed。
-- 普通消费仓不承担 producer 的 compatibility matrix / runtime evidence / release evidence 门禁；默认消费安装只携带 consumer contract + schema。producer 发布门禁仍在生产仓 fail closed。
+- 普通消费仓不承担 生产仓的兼容矩阵与发行证据门禁；默认消费安装只携带 consumer contract + schema。producer 发布门禁仍在生产仓 fail closed。
 
 ### P-003 · 交叉审计与意见响应
 
@@ -169,16 +169,6 @@ Skills 与核心方法论**同级必备**：缺 `{{GOVERNANCE_ROOT}}/architectur
 | 多条意见在结论/必改项上冲突 | 展示冲突 + **给建议** + **等用户决策**并留痕；未决不放行/不关门 |
 
 已有 independent 而无 self 不再单独触发询问：`independent` 不固定要求 self，`cross` 必须有 self。required finding、冲突、residual / overruled 与信息冲突仍必须由用户裁决。
-
-### 用户询问与缺答暂停（UI-01～UI-06）
-
-已授权治理任务中的待答/blocked/执行索引/目标树同步是必须完成的暂停收尾，**无需另次确认**；在返回问题或进入等待前完成，不得因未答省略，不预写真实答复或未发生的工具返回。独立审计仍不扩大写权限。
-
-全文 `{{GOVERNANCE_ROOT}}/architecture/principles.md#user-input-wait`。有可用且允许的同步阻塞询问卡片时必须使用；选择题给 2～3 个互斥方案、AI 推荐及取舍，保留自由输入。卡片不可用/用途受限/headless 无真人答复通路时文本提问并停止，不以异步询问替代阻塞。
-
-发问后暂停当前任务；空答复、取消/关闭/超时、缺题、答非所问、预选未提交或仅展示成功均不是答复，不补默认、不虚构。由有权编排侧记录问题 ID、原题/选项、影响门禁、原因、提问方式、其他阻塞及恢复条件，将当前 active/draft Goal 置 blocked、记执行事实并同步 goal-tree 树/表与已有父级投影；不改检查点/progress。无 Goal 仍暂停任务，VP 不改 blocked，done/cancelled 不自动 reopen；独立审计只记录/返回待答事实，不越权改 meta。写盘失败仍停止并报告未持久成功。
-
-空卡片返回后只记录待答/阻塞、报告并停止，不继续实施/放行/关门或其他工作，不将沉默当接受、否决、residual/overruled。自动续跑仍等真实答复、不重复计阻塞；真实答复逐题留痕后复核全部信息/审计门禁及其他阻塞，仅解除对应原因，部分答复不解除未答部分，无其他阻塞才恢复 active。
 
 ### P-005 · 信息就绪与未知项门禁
 

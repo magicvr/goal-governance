@@ -1,7 +1,7 @@
 """Contract `deliveryChannel: files | mcp` split tests (VP-004 R1).
 
 Validates that the consumer contract and compatibility matrix carry the
-dual-channel split with L1/L2/L3 evidence levels, that both the existing File
+dual-channel split with deterministic L1/L2 evidence levels, that both the existing File
 assets and the new MCP assets validate against the updated schema, and that the
 files/mcp split does not conflict with the pre-existing File contract shape
 (protocol, adapters, supportBaseline semantics unchanged).
@@ -57,7 +57,7 @@ class ContractDeliveryChannelsTests(unittest.TestCase):
         self.assertEqual(set(channels), {"files", "mcp"})
         for channel, item in channels.items():
             self.assertEqual(item["status"], "first-class")
-            self.assertEqual(set(item["evidenceLevels"]), {"L1", "L2", "L3"})
+            self.assertEqual(set(item["evidenceLevels"]), {"L1", "L2"})
             self.assertEqual(set(item["entrypoints"]), set(kernel.ENTRYPOINT_NAMES))
 
     def test_format_version_bumped_for_split(self) -> None:

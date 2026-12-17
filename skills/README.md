@@ -2,7 +2,7 @@
 title: Skills · 目标治理可复用包
 status: active
 created: 2026-07-18
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 1.10.4
 ---
@@ -24,7 +24,7 @@ Skills 是核心方法论的 **AI 消费适配器**。**核心方法论与 Skill
 | **[`v0.12.1`](https://github.com/magicvr/goal-governance/releases/tag/v0.12.1)（已发布）** | annotated tag 绑定 merge commit `1c21f246377025f295363dbfb7b149b6f7e9fd9e`；strict evidence 与 gated Actions run [`30865670069`](https://github.com/magicvr/goal-governance/actions/runs/30865670069) 通过，9 项 Release 资产已完成下载后 digest/package 核验。事务 updater、consumer-only contract profile 与四入口 × 三宿主 runtime evidence 已进入正式资产。**不**宣称 Codex 矩阵 `committed` / `runtime-verified`。 |
 | **[`v0.13.0`](https://github.com/magicvr/goal-governance/releases/tag/v0.13.0)（已发布）** | annotated tag 绑定 merge commit `33934efc83e24e78435e469832dd38266474e8ad`；strict evidence 与 gated Actions run [`31073547050`](https://github.com/magicvr/goal-governance/actions/runs/31073547050)（Environment `release` 审批）通过，9 项 Release 资产完成下载后 digest/package 核验，隔离消费安装 + dry-run + real update 验证版本 `0.13.0`。Vision Review 稳定索引 + 独立报告与 legacy 兼容迁移进入正式资产。**不**宣称 Codex 矩阵 `committed` / `runtime-verified`。 |
 
-当前 `Unreleased` 生产者矩阵仅保留 Claude Code / Grok Build / Copilot CLI，三者均为 `committed` + `runtime-verified`；冻结的 Web parser consumer 已退役。候选在 annotated tag 与 strict release evidence 完成前仍不构成正式 Release。权威字段见 [`docs/contracts/skills-consumer-contract.json`](../docs/contracts/skills-consumer-contract.json) 与 [`docs/contracts/skills-consumer-compatibility-matrix.json`](../docs/contracts/skills-consumer-compatibility-matrix.json)。
+四宿主均保留安装、分发、升级与适配。通用发行核对入口源、协议、镜像、安装升级和发行完整性。Codex CLI 与 Grok Build CLI 是主要使用及专项验证宿主。真实宿主验证按研究、交付或诊断需要开展。
 
 ## 产品模型（必读）
 
@@ -45,17 +45,17 @@ Skills 是核心方法论的 **AI 消费适配器**。**核心方法论与 Skill
 
 | 工具 / 表面 | 安装位置 | 斜杠 | 当前契约层级 |
 |------|----------|------|--------------|
-| Claude Code CLI `2.1.323` | `.claude/skills/{govern,audit,vision,vision-audit}/` | `/govern` · `/audit` · `/vision` · `/vision-audit` | govern/audit/vision/vision-audit **`runtime-verified (2026-11-13)`** |
-| Grok Build CLI `1.0.77` | `.grok/skills/{govern,audit,vision,vision-audit}/` | `/govern` · `/audit` · `/vision` · `/vision-audit` | govern/audit/vision/vision-audit **`runtime-verified (2026-11-13)`** |
-| GitHub Copilot CLI `1.0.110` | `.github/…` + prompts | `/govern` · `/audit` · `/vision` · `/vision-audit` | 四个入口均 `runtime-verified` via BYOK / `gpt-6-luna`（2026-11-13） |
-| OpenAI Codex | `.agents/skills/{govern,audit,vision,vision-audit}/` | `$govern` · `$audit` · `$vision` · `$vision-audit` | **install surface shipped**（GOAL-002）；runtime 探针见目标证据链（非矩阵 committed） |
+| Claude Code CLI | `.claude/skills/{govern,audit,vision,vision-audit}/` | `/govern` · `/audit` · `/vision` · `/vision-audit` | 安装与分发支持 |
+| Grok Build CLI | `.grok/skills/{govern,audit,vision,vision-audit}/` | `/govern` · `/audit` · `/vision` · `/vision-audit` | 安装与分发支持 |
+| GitHub Copilot CLI | `.github/…` + prompts | `/govern` · `/audit` · `/vision` · `/vision-audit` | 安装与分发支持 |
+| Codex CLI | `.agents/skills/{govern,audit,vision,vision-audit}/` | `$govern` · `$audit` · `$vision` · `$vision-audit` | 安装与分发支持 |
 | 便利入口（非必达） | `.claude/skills/commit/`、`.grok/skills/commit/`、`.agents/skills/commit/`、`.github/prompts/commit.prompt.md` | `/commit` · `$commit` | **默认安装的便利入口**（GOAL-008 S5 / D-002 §4）：**不在**治理必达集、**不是**完整安装 MUST、**不替代** `/govern` checkpoint；缺它不影响完整安装判定 |
 
 > **`/commit` 的契约位置**：`docs/contracts/skills-consumer-contract.json` 的 `hostEntrypoints` / `requiredEntrypoints` 仍**只含四个治理入口**；`/commit` 由安装器默认写入宿主面，但**不进入**契约必达字段（机读守卫见 `docs/tests/test_file_l1.py` 的必达等式断言）。
 
 核心行为：
 
-> Contract manifest 的 `verificationStatus` 是有界事实，当前版本与取证范围以生产者矩阵为准。v0.16.0 候选证据位于 `docs/releases/runtime/v0.16.0/`，为 GOAL-020 目标漂移修正后的当前源码重采；三宿主四入口与四宿主目录探针只证明代表入口加载和台账边界，漂移反例/合法子集等语义结果另见 GOAL-020 实际 A 意见。合成审计输入仅 `/audit workspace-002 goal-020`、`/vision-audit vp-002`。不宣称任意语义漂移的系统级检测；正式发行仍须 CI、cross 与受保护 Release 门禁。
+> 矩阵描述发行所需适配面。兼容报告检查安装源并记录摘要。verificationStatus 为 unverified，表示本声明不主张 AI 宿主实测。历史报告限于原版本和实际场景。
 
 - 编排：[`prompts/00-govern-orchestrator.md`](prompts/00-govern-orchestrator.md)
 - 交叉：[`prompts/05-independent-audit.md`](prompts/05-independent-audit.md)
@@ -116,35 +116,35 @@ skills/
 
 ### 入口 1 · Bootstrap（推荐 · 其他项目）
 
-**本版本安装 pin `v0.16.0`**（每次发版更新本节与根 README；固定 tag URL，**禁止** `main`/branch raw 作权威入口；**不是**无 pin 的 always-latest 安装）。也可 clone monorepo 用 `scripts/bootstrap/`。
+**本版本安装 pin `v0.17.0`**（每次发版更新本节与根 README；固定 tag URL，**禁止** `main`/branch raw 作权威入口；**不是**无 pin 的 always-latest 安装）。也可 clone monorepo 用 `scripts/bootstrap/`。
 
 > 发行身份以对应 annotated tag、gated Release 及资产校验为准。
 
 在目标项目根执行（先落盘 bootstrap，再跑；默认**不**管道直跑）：
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/magicvr/goal-governance/releases/download/v0.16.0/install-online.ps1" `
+Invoke-WebRequest -Uri "https://github.com/magicvr/goal-governance/releases/download/v0.17.0/install-online.ps1" `
   -OutFile .\install-online.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install-online.ps1 -Version 0.16.0 -Force
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-online.ps1 -Version 0.17.0 -Force
 
 # 离线（本地 skills zip + .sha256）：
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-online.ps1 `
-  -Version 0.16.0 -ZipPath .\goal-governance-skills-v0.16.0.zip -Force
+  -Version 0.17.0 -ZipPath .\goal-governance-skills-v0.17.0.zip -Force
 ```
 
 ```bash
 curl -fsSL -o install-online.sh \
-  "https://github.com/magicvr/goal-governance/releases/download/v0.16.0/install-online.sh"
+  "https://github.com/magicvr/goal-governance/releases/download/v0.17.0/install-online.sh"
 chmod +x install-online.sh
-bash ./install-online.sh --version 0.16.0 --force
+bash ./install-online.sh --version 0.17.0 --force
 
 # 离线：
-bash ./install-online.sh --version 0.16.0 --zip-path ./goal-governance-skills-v0.16.0.zip --force
+bash ./install-online.sh --version 0.17.0 --zip-path ./goal-governance-skills-v0.17.0.zip --force
 ```
 
 Bootstrap 会：校验 SHA-256 → 落到 `./skills` → 调用包内 install **默认 `-All` / `--all`**（四入口 + core → `docs/`）。digest 失败 **fail closed**。详见 [scripts/bootstrap/README.md](../scripts/bootstrap/README.md)。
 
-默认消费安装只复制 `skills-consumer-contract.json` 与其 schema。compatibility matrix、runtime-evidence schema 与 release evidence 属于 producer / release profile，仍由本生产仓发行门禁验证，但不会成为普通消费仓的目标门禁；旧安装中即使仍有这些文件，也不要求用户手工删除。
+默认消费安装只复制消费契约与 schema。生产仓校验兼容矩阵和发行证据，专项实测独立取证，消费仓无需删除旧安装残留。
 
 ### 已安装 Skills 更新（无需重装）
 
@@ -222,7 +222,7 @@ Copy-Item -Recurse path\to\goal-governance\skills .\skills
 
 ### 1. 手动安装
 
-**默认安装面**（与脚本一致）：每个所列安装产物都装 **`/govern` + `/audit` + `/vision` + `/vision-audit`**（Codex 侧为 `$govern` 等）。填表类 advanced slash 可选。Claude / Grok / Copilot CLI 四入口为 **`runtime-verified`（2026-11-13 工作树捕获）**，包括合成 Goal audit / VRev 台账写入边界；具体版本、模式和证据以生产者矩阵为准，不外推完整 GUI 问答或生产审计结论。Codex 仍是 install 面及补充探针，未加入矩阵 committed 支持承诺。
+**默认安装面**覆盖四宿主的四个治理入口。填表类 advanced slash 可选。
 
 #### Claude Code
 
@@ -413,6 +413,6 @@ Windows 上隔离安装冒烟断言默认**四入口**（`/govern`+`/audit`+`/vi
 - Marketplace 完整包  
 - 编号 / parent 自动校验工具  
 - 自动在无维护者授权时创建 GitHub Release（tag CI 仅 pack + 上传 artifact）  
-- `/vision-audit` 写盘全路径 e2e（矩阵证据为只读 dispatch / probe，不是写盘 e2e）
+- `/vision-audit` 写盘全路径 e2e（安装源检查不能证明写盘行为）
 
 当前交付：**core 方法论镜像（默认 install）+ Skills 适配 + 默认四入口（`/govern` `/audit` `/vision` `/vision-audit`）+ 原语 01～05 + 愿景 06 + 独立 Vision Review 07 + 多宿主安装 + 可选 `--init-workspace` + 模板/契约镜像 + pack zip**。monorepo `docs/` 仍为维护者 canonical 上游。

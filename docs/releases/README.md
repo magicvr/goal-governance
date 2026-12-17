@@ -2,7 +2,7 @@
 title: 发布证据与资产流程
 status: active
 created: 2026-07-20
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 0.1.2
 ---
@@ -10,6 +10,8 @@ version: 0.1.2
 # 发布证据与 Skills 安装包
 
 本目录定义发行证据格式，并说明 **Skills 消费 zip** 如何与 annotated tag / GitHub Release 对齐。它不是目标状态源。
+
+File 和 MCP 均无固定 AI 宿主运行要求。v2 兼容矩阵登记四宿主适配与协议范围，v2 报告的 coverage 仅证明安装入口源和指向的提示词经过静态检查。CI 另验行为、安装与打包。已知失败按通常缺陷规则处理。专项观察不能由静态检查、旧记录或正式审计冒充。
 
 ## 证据（兼容矩阵 / release-evidence）
 
@@ -20,6 +22,8 @@ version: 0.1.2
 - rehearsal 命令：`python scripts/release_evidence.py --mode rehearsal --run-checks --output artifacts/release-evidence.json`。发布候选命令在维护者创建 annotated tag 后改用 `--mode release --tag vX.Y.Z`；该命令只生成证据，**不**推送 tag。
 - **创建或推送 annotated tag** 仍须维护者授权（人或受控流程）。自动化**不得**把缺少 tag / 门禁失败的工作树写成已发布。
 - `docs/releases/runtime/v*/` 是对应发布时点的 SHA 固定原始 capture，不随仓库后续退役决定回写。`v0.12.1` stdout 中对 Web parser / Web CI 的提及仅证明 capture 当时观察到的历史状态；自 workspace-002 GOAL-004 起，它们不再构成当前 Web consumer、支持声明或回归门禁，也不得据此恢复已删除资产。
+
+需要核对早期 Grok 记录时，在完整历史仓运行 `python -m unittest discover -s scripts/historical`。历史报告与日志保留于原位置，通用发行测试不读取这些记录。
 
 ## Skills / Core 安装包（消费方资产 · GOAL-023）
 
@@ -44,7 +48,7 @@ version: 0.1.2
 
 默认 skills 路径**不**要求联网拉取 core；core-only 与 skills 内嵌 core 在同 version 下应字节一致（pack 单测）。
 
-**文档 pin 规则（GOAL-023 D-003）**：根 `README.md`、`skills/README.md`、`scripts/bootstrap/README.md` 入口 1 示例**必须**使用**当前正式发布 annotated tag**（本轮发版 pin 为 `v0.16.0`，正式身份由该 tag 的 gated Release 建立）。每次正式发版同步改写示例中的 tag/version；**禁止**以 `main`/branch raw 或无版本 pin 的 always-latest 作权威安装入口。
+**文档 pin 规则（GOAL-023 D-003）**：根 `README.md`、`skills/README.md`、`scripts/bootstrap/README.md` 入口 1 示例**必须**使用**当前正式发布 annotated tag**（本轮发版 pin 为 `v0.17.0`，正式身份由该 tag 的 gated Release 建立）。每次正式发版同步改写示例中的 tag/version；**禁止**以 `main`/branch raw 或无版本 pin 的 always-latest 作权威安装入口。
 
 ### 本地打包（维护者 / 调试）
 
@@ -63,7 +67,7 @@ python scripts/pack_core_release.py --version 0.7.0 --output-dir dist/
 工作流 [`.github/workflows/skills-pack-release.yml`](../../.github/workflows/skills-pack-release.yml)：
 
 ```text
-维护者：冻结 CHANGELOG + 矩阵 candidateRevision=tag + 必要 runtime
+维护者：冻结 CHANGELOG + 矩阵 candidateRevision=tag + 确定性检查
         → 创建并 push annotated tag vX.Y.Z
               ↓
         pack job：单测 + skills zip + core zip + bootstrap 脚本 + workflow artifact
@@ -71,8 +75,9 @@ python scripts/pack_core_release.py --version 0.7.0 --output-dir dist/
         publish job：
           1) environment: release  （Required reviewers + wait timer + main/v* 策略）
           2) release_evidence --mode release --run-checks  （硬失败则停）
-          3) gh release create（若不存在；含 -rc 等 pre-release 段则 --prerelease）
-          4) gh release upload：skills/core zip + digests + bootstrap + release-evidence + compatibility-report
+          3) 下载打包产物，核对标签源码、双包成员及摘要和 bootstrap，构建推送对应 GHCR 镜像
+          4) gh release create（若不存在；含 -rc 等 pre-release 段则 --prerelease）
+          5) gh release upload：skills/core zip + digests + bootstrap + release-evidence + compatibility-report
 ```
 
 | 规则 | 说明 |
@@ -87,7 +92,7 @@ python scripts/pack_core_release.py --version 0.7.0 --output-dir dist/
 
 1. 工作树干净；`CHANGELOG.md` 有对应版本节。  
 2. 兼容矩阵 `candidateRevision` **等于**将要打的 tag（如 `v0.8.0`），required 单元无 uncovered。  
-3. 需要宣称的宿主 runtime 证据已按 GOAL-008 惯例就位。  
+3. 核实四宿主安装与升级、MCP 协议、进程与容器。真实宿主专项观察按原版本和范围说明。
 4. 本地可先：`python scripts/release_evidence.py --mode release --tag vX.Y.Z --run-checks --output artifacts/release-evidence.json`。
 5. **同步安装文档 pin（D-003）**：根 `README.md`、`skills/README.md`、`scripts/bootstrap/README.md` 入口 1 示例中的 tag / `-Version` / zip 名改为**本发版 tag**（消费方复制即对最新正式版；命令仍版本固定）。  
 6. `git tag -a vX.Y.Z -m "..."` 并 `git push origin vX.Y.Z`（tag 必须打在**含本工作流**的 commit 上，通常为已合并的 `main`）。  

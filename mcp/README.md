@@ -2,7 +2,7 @@
 title: MCP 通道说明
 status: active
 created: 2026-08-07
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 0.1.2
 ---
@@ -18,7 +18,7 @@ File 发布资产（skills zip）**不**包含本目录代码；MCP 通道的发
 ## 运行形态
 
 - **主消费形态（R4）**：**Docker 镜像** `ghcr.io/magicvr/goal-governance-mcp-server:<版本>`
-（与 GitHub Release 同 tag 同版本，如 tag `v0.16.0` → 镜像 `:0.16.0`；另有 `latest`）。
+（与 GitHub Release 同 tag 同版本，如 tag `v0.17.0` → 镜像 `:0.17.0`；另有 `latest`）。
   固定入口：`python server.py --repo-root /workspace`（MCP client 零参数，见下）。
 - **本地 stdio 进程形态仍合法**（VP-004：不强制 Docker-only）：
   `python mcp/server.py [--repo-root PATH]`。
@@ -28,10 +28,10 @@ File 发布资产（skills zip）**不**包含本目录代码；MCP 通道的发
 
 ```bash
 # 拉取（版本与 GitHub Release tag vX.Y.Z 对应；latest 指向最新发布）
-docker pull ghcr.io/magicvr/goal-governance-mcp-server:0.16.0
+docker pull ghcr.io/magicvr/goal-governance-mcp-server:0.17.0
 
 # 手动验证（stdio 直连；将 <仓库根> 换为消费仓路径）
-docker run -i --rm -v "<仓库根>:/workspace" ghcr.io/magicvr/goal-governance-mcp-server:0.16.0
+docker run -i --rm -v "<仓库根>:/workspace" ghcr.io/magicvr/goal-governance-mcp-server:0.17.0
 ```
 
 **MCP client 配置**（mcpServers，stdio 直连容器，零参数；固定入口自动使用
@@ -41,7 +41,7 @@ docker run -i --rm -v "<仓库根>:/workspace" ghcr.io/magicvr/goal-governance-m
 {
   "goal-governance": {
     "command": "docker",
-    "args": ["run", "-i", "--rm", "-v", "<仓库根>:/workspace", "ghcr.io/magicvr/goal-governance-mcp-server:0.16.0"]
+    "args": ["run", "-i", "--rm", "-v", "<仓库根>:/workspace", "ghcr.io/magicvr/goal-governance-mcp-server:0.17.0"]
   }
 }
 ```
@@ -49,8 +49,8 @@ docker run -i --rm -v "<仓库根>:/workspace" ghcr.io/magicvr/goal-governance-m
 镜像内亦可调用其他 CLI（覆盖 CMD），如 lifecycle：
 
 ```bash
-docker run --rm -v "<仓库根>:/workspace" ghcr.io/magicvr/goal-governance-mcp-server:0.16.0 \
-  lifecycle.py install --root /workspace --version 0.16.0 --channel mcp --confirm
+docker run --rm -v "<仓库根>:/workspace" ghcr.io/magicvr/goal-governance-mcp-server:0.17.0 \
+  lifecycle.py install --root /workspace --version 0.17.0 --channel mcp --confirm
 ```
 
 镜像构建（发布由 `skills-pack-release.yml` tag 流程自动完成）：`docker build -t <tag> mcp/`。
@@ -99,13 +99,13 @@ MCP 客户端配置指向容器（stdio 直连，见上）或本地 `python mcp/
 
 ## 实例真相
 
-### 自动审计与用户待答 guidance
+### 自动审计 guidance
 
-四治理入口均携带核心 P-003 的 AD-01～AD-06 与 P-004 的 UI-01～UI-06 约束（完整规则在已解析治理根的 `architecture/principles.md`）：自动请求的 task 正文只可为 `/audit workspace-NNN goal-NNN` 或 `/vision-audit vp-NNN`（小写标签加 1～3 位编号），按 workspace-protocol §2.7 唯一解析完整身份。保留人类直调的 task/goal_id/scope 参数兼容；自动请求不得用 scope、身份元数据或 guidance 夹带范围限制、自编提示词或预期结论，不复制编排历史。正式入口不可用时停止，不自由提示兜底。
+四治理入口均携带核心 P-003 的 AD-01～AD-06 约束（完整规则在已解析治理根的 `architecture/principles.md`）：自动请求的 task 正文只可为 `/audit workspace-NNN goal-NNN` 或 `/vision-audit vp-NNN`（小写标签加 1～3 位编号），按 workspace-protocol §2.7 唯一解析完整身份。保留人类直调的 task/goal_id/scope 参数兼容；自动请求不得用 scope、身份元数据或 guidance 夹带范围限制、自编提示词或预期结论，不复制编排历史。正式入口不可用时停止，不自由提示兜底。
 
-实际调用同步阻塞卡片并等待；必要时组合符合工具契约的宿主原生 `/goal` 停止能力。不可用/无交互通路则文本提问并停止，无法合法停止时如实报告并提示用户暂停/中断。空返回/取消/预选未提交不算答复；不因等待自动改治理 Goal 状态或目标树，不新增暂停流水。无 Goal 仍等待，VP 不改 blocked，其他阻塞保留；真实答复核对后复核全部门禁再继续。项目 `.goal-governance.json.independent_audit` 的 provider/model/reasoning_effort 可跨会话复用，显式会话指定优先，非法配置或 CLI 失败不静默换用。MCP 返回 `independentAudit` 与配置来源，仍只读、不执行外部 CLI。
+项目 `.goal-governance.json.independent_audit` 的 provider/model/reasoning_effort 可跨会话复用，显式会话指定优先，非法配置或 CLI 失败不静默换用。MCP 返回 `independentAudit` 与配置来源，仍只读、不执行外部 CLI。
 
-这些是宿主消费的规范 guidance。server 不增加 provider runner、命令解析拦截器、询问 UI 或 Goal 状态写入，inputSchema 的字段/类型/required 保持；不能将 server 返回 ok 或静态测试当作用户已答复、派发已被系统级拦截或卡片行为已验证。
+这些是宿主消费的规范 guidance。server 不增加 provider runner、命令解析拦截器、询问 UI 或 Goal 状态写入，inputSchema 的字段/类型/required 保持；不能将 server 返回 ok 或静态测试当作用户已答复、派发已被系统级拦截。
 
 实例状态**永远在仓库内治理记录树**（`{governance_root}`，默认 `docs`）；本 server
 不写任何治理状态，**不是**权威状态库。
@@ -116,7 +116,7 @@ MCP 客户端配置指向容器（stdio 直连，见上）或本地 `python mcp/
 - L1 File：`docs/tests/test_file_l1.py`（直接驱动 File 资产，不用 MCP mock）。
 - L2 共享：`docs/tests/test_dual_channel_l2.py`（`kernel.check_equivalence` 两通道同断言）。
 - 合同：`scripts/tests/test_contract_delivery_channels.py`（`deliveryChannel: files | mcp` 分列）。
-- L3：承诺宿主抽稀真探针（`docs/releases/runtime/` 既有模式）。
+- L3：按需专项研究的真实宿主观察，发行不依赖此类证据（`docs/releases/runtime/` 既有模式）。
 - 发布面（R4）：`scripts/tests/test_bootstrap_install_online.py`（薄装经镜像内 lifecycle）、
   `scripts/tests/test_pack_skills_release.py`（File zip 不含 `mcp/` 防御断言）、
   `skills-pack-release.yml` 契约测试（同 tag GHCR 发布）。
@@ -139,6 +139,6 @@ MCP 客户端配置指向容器（stdio 直连，见上）或本地 `python mcp/
 
 - L1 MCP = 真启动 server 进程的直接测试；L1 File = 直接驱动 File 资产（无 MCP mock）。
 - L2 = `kernel.check_equivalence` 同一组断言驱动两通道；角色事实从两通道**真实资产独立提取**（File 侧读 prompt 正文短语，MCP 侧读 `tools/list` description 并解析层级前缀），其余检查点（台账边界、fail closed 声明、单愿景等）为协议 SSOT 防漂移断言。
-- L3 = 承诺宿主抽稀真探针：覆盖四治理入口在宿主侧的 dispatch 与角色边界（File skill 面）；MCP stdio 客户端路径由 L1/L2 确定性覆盖。宿主 × MCP 通道的全链路长剧不在 R1 范围（VP-004 明确「不要求完整治理长剧 + 真模型全链路」）。
+- L3 为按需专项观察。真实宿主侧加载和 AI 行为仅依照对应的实际记录说明。
 
 薄壳根规则同样按需加载治理根 `architecture/governance-guide.md`。MCP lifecycle 仅写其 allowlist，不替代完整 core 安装；缺指南时宿主依 guidance 停止治理并补装 core。普通业务任务不要求加载全文。

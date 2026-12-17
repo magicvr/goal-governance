@@ -6,7 +6,6 @@ import shutil
 import sys
 import tempfile
 import unittest
-from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 
@@ -94,28 +93,6 @@ class RuntimeEvidenceTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-
-    @staticmethod
-    def _matrix_fixture(root: Path) -> tuple[dict[str, object], dict[str, object]]:
-        destination = root / "docs/contracts"
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(REPO_ROOT / "docs/contracts", destination)
-        contract = json.loads(
-            (destination / "skills-consumer-contract.json").read_text(encoding="utf-8")
-        )
-        matrix = json.loads(
-            (destination / "skills-consumer-compatibility-matrix.json").read_text(
-                encoding="utf-8"
-            )
-        )
-        for consumer in matrix["consumers"]:
-            for entrypoint in consumer["entrypoints"]:
-                entrypoint["evidence"] = []
-                if consumer["kind"] == "host-adapter":
-                    entrypoint["status"] = "pending-runtime-validation"
-                else:
-                    entrypoint["status"] = "pending-ci-replay"
-        return contract, matrix
 
     def test_cli_accepts_vision_entrypoint_choice(self) -> None:
         """Shipped capture CLI must accept unit.entrypoint=vision (P-006 decision layer)."""
@@ -523,10 +500,8 @@ class RuntimeEvidenceTests(unittest.TestCase):
     def test_runtime_verified_requires_valid_machine_readable_json(self) -> None:
         with tempfile.TemporaryDirectory(prefix="gg-runtime-matrix-") as tmp:
             root = Path(tmp)
-            contract, matrix = self._matrix_fixture(root)
-            target = matrix["consumers"][0]["entrypoints"][0]
-            target["status"] = "runtime-verified"
-            target["evidence"] = ["runtime/invalid.json"]
+            self._prepare_capture_root(root)
+            schema = self._runtime_schema(root)
             evidence = root / "runtime/invalid.json"
             evidence.parent.mkdir(parents=True, exist_ok=True)
 
@@ -535,7 +510,7 @@ class RuntimeEvidenceTests(unittest.TestCase):
                 compatibility_report.ValidationError,
                 "invalid JSON",
             ):
-                compatibility_report.validate_inputs(contract, deepcopy(matrix), root)
+                compatibility_report._validate_runtime_evidence(root, evidence, schema, "claude-code-cli", "govern", "0.1.0")
 
             evidence.write_text(
                 json.dumps({"format": "goal-governance.host-runtime-evidence"}) + "\n",
@@ -545,7 +520,7 @@ class RuntimeEvidenceTests(unittest.TestCase):
                 compatibility_report.ValidationError,
                 "runtime evidence schema validation failed",
             ):
-                compatibility_report.validate_inputs(contract, deepcopy(matrix), root)
+                compatibility_report._validate_runtime_evidence(root, evidence, schema, "claude-code-cli", "govern", "0.1.0")
 
 
 class EvidenceConsistencyCheckTests(RuntimeEvidenceTests):

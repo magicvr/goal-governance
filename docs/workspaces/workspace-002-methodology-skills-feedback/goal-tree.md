@@ -2,15 +2,43 @@
 title: Goal Tree · 方法论与 Skills 反馈演进
 status: active
 created: 2026-07-31
-updated: 2026-11-16
+updated: 2026-12-18
 parent: null
-version: 0.66.0
+version: 0.67.4
 ---
 
 # Goal Tree
 
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
+
+## 2026-12-18 · GOAL-021 工程候选通过
+
+S5 完成，S6 已由 [A-008](GOAL-021-framework-boundaries/03-audit/A-008-response.md) 响应 cross 意见。S7 发布与最终验收进行中。目标 active，Root R3 不变。
+
+## 2026-12-17 · GOAL-021 工程扩围
+
+作者验收 S0～S3。[D-006](GOAL-021-framework-boundaries/01-decision/D-006-engineering.md) 在同一目标追加 S4～S7，Root R3 保持进行中。
+
+## 2026-12-17 · GOAL-021 最终呈审
+
+作者验收 S2，D-005 确认两项设计裁决。[S3 分题交付](GOAL-021-framework-boundaries/attachments/README.md)待最终审阅，目标仍 active。
+
+## 2026-12-17 · GOAL-021 首轮讨论收束
+
+D-004 登记作者反馈，A-004 自审通过。S3 未启动，目标保持 active。
+
+## 2026-12-17 · GOAL-021 开放共同讨论
+
+A-003 核齐三稿，I-002 verified。D-003 验收 S1，S2 进行中。目标仍 active。
+
+## 2026-12-17 · GOAL-021 放行独立研究
+
+作者验收 S0，D-002 核实 I-001。S1 进行中，S2 另行放行。
+
+## 2026-12-17 · GOAL-021 有界研究立项
+
+[共同研究入口](GOAL-021-framework-boundaries/attachments/README.md)已备妥，待作者通知。Root R3 持续进行。
 
 ## 2026-11-16 · GOAL-020关门（v0.16.0）
 
@@ -480,14 +508,15 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 ├── GOAL-017-on-demand-governance-context     [done]  消费仓治理规则按需加载与新资产发布  progress 100%（S1～S4完成，v0.14.0正式发布）
 ├── GOAL-018-host-wait-and-audit-config       [done]  宿主原生目标待答停止与独立审计 CLI 项目配置  progress 100%（S1～S4完成，v0.15.0正式发布）
 ├── GOAL-019-independent-audit-lifecycle      [done] 独立审计与探索子代理的运行边界修正及发布 progress 100%（S1～S4完成，v0.15.1正式发布）
-└── GOAL-020-goal-drift-detection            [done] 父子目标漂移的漏审根因、防护与发布 progress 100%（S1～S4完成，v0.16.0正式验收）
+├── GOAL-020-goal-drift-detection            [done] 父子目标漂移的漏审根因、防护与发布 progress 100%（S1～S4完成，v0.16.0正式验收）
+└── GOAL-021-framework-boundaries  [active] 框架职责边界研究、修订与正式交付
 ```
 
 ## 状态表
 
 | id | title | parent | status | progress | updated |
 |----|-------|--------|--------|----------|---------|
-| GOAL-001-methodology-skills-feedback-evolution | 真实项目反馈驱动的协议与 Skills 演进 | null | active | 67% | 2026-11-16 |
+| GOAL-001-methodology-skills-feedback-evolution | 真实项目反馈驱动的协议与 Skills 演进 | null | active | 67% | 2026-12-17 |
 | GOAL-002-codex-skills-entry | 添加 Codex 可用的 Skills 入口 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-07-31 |
 | GOAL-003-consumer-governance-ergonomics | 修复消费仓门禁与长流程治理摩擦 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-08-04 |
 | GOAL-004-frozen-web-asset-retirement | 移除冻结 Web 资产并挂起 VP-003 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-08-04 |
@@ -507,13 +536,14 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 | GOAL-018-host-wait-and-audit-config | 宿主原生目标待答停止与独立审计 CLI 项目配置 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-12 |
 | GOAL-019-independent-audit-lifecycle | 独立审计与探索子代理的运行边界修正及发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-13 |
 | GOAL-020-goal-drift-detection | 父子目标漂移的漏审根因、防护与发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-16 |
+| GOAL-021-framework-boundaries | 框架职责边界研究、修订与正式交付 | GOAL-001-methodology-skills-feedback-evolution | active | — | 2026-12-18 |
 
 ## 编号
 
 | 项 | 值 |
 |----|-----|
-| 最大编号 | 020 |
-| 下一可用 | **GOAL-021** |
+| 最大编号 | 021 |
+| 下一可用 | **GOAL-022** |
 | 规则 | 区内单调不复用；不嵌工作区号 |
 
 ## 跨区指针（非本区状态）

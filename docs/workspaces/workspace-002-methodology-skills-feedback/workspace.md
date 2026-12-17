@@ -9,13 +9,15 @@ vision_role: delivery
 plan_refs: VP-002-methodology-skills-feedback-evolution
 primary_plan: VP-002-methodology-skills-feedback-evolution
 created: 2026-07-31
-updated: 2026-11-16
-version: 0.6.11
+updated: 2026-12-18
+version: 0.6.16
 ---
 
 # 工作区上下文 · 方法论与 Skills 反馈演进
 
-最近完成：[GOAL-020-goal-drift-detection](GOAL-020-goal-drift-detection/00-meta.md)，父子目标漂移防护及v0.16.0正式资产验收；D-002/E-006结项，指定Grok S3/S4独立意见pass、全部finding已响应。Root/R3/VP长期active，下一编号GOAL-021；状态以目标meta和goal-tree为准。
+GOAL-021 已完成 S0～S6，S7 发布与最终验收进行中，按 [D-006](GOAL-021-framework-boundaries/01-decision/D-006-engineering.md) 延续工程与发布。[GOAL-021 共同入口](GOAL-021-framework-boundaries/attachments/README.md)
+
+最近完成：[GOAL-020-goal-drift-detection](GOAL-020-goal-drift-detection/00-meta.md)，父子目标漂移防护及v0.16.0正式资产验收；D-002/E-006结项，指定Grok S3/S4独立意见pass、全部finding已响应。Root/R3/VP长期active，下一编号GOAL-022；状态以目标meta和goal-tree为准。
 
 前次完成：[GOAL-019-independent-audit-lifecycle](GOAL-019-independent-audit-lifecycle/00-meta.md)，正式独立审计与探索子代理的运行边界修正及v0.15.1发布。D-003/E-010关门，A-003/A-006指定Grok独立审计pass，A-007响应全部意见，开放required/recommended0；PR #43/main双平台CI、正式九资产/安装与GHCR验收均通过。工作区继续长期反馈治理，GOAL-020已立项；状态仍以目标meta与goal-tree为准。
 

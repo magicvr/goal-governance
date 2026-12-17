@@ -175,7 +175,7 @@ def _collect_digests(root: Path) -> list[dict[str, str]]:
         root / "skills" / "templates" / "goal-folder",
         root / "skills",
         root / "scripts",
-        root / "docs" / "releases",
+        root / "mcp",
     ):
         if directory.is_dir():
             targets.extend(
@@ -188,6 +188,8 @@ def _collect_digests(root: Path) -> list[dict[str, str]]:
     for path in (
         root / "skills" / "install.ps1",
         root / "skills" / "install.sh",
+        root / "docs" / "releases" / "release-evidence.schema.json",
+        root / ".github" / "workflows" / "skills-pack-release.yml",
         root / ".github" / "workflows" / "ci.yml",
         root / "CHANGELOG.md",
     ):
@@ -241,7 +243,7 @@ def _require_mapping(value: Any, label: str) -> dict[str, Any]:
 def _validate_compatibility_report(compatibility: dict[str, Any]) -> None:
     if compatibility.get("reportFormat") != COMPATIBILITY_REPORT_FORMAT:
         raise ReleaseEvidenceError("compatibility report format is not canonical")
-    if compatibility.get("reportFormatVersion") != "1.0.0":
+    if compatibility.get("reportFormatVersion") != "2.0.0":
         raise ReleaseEvidenceError("unsupported compatibility report version")
     contract = _require_mapping(compatibility.get("contract"), "compatibility contract")
     matrix = _require_mapping(compatibility.get("matrix"), "compatibility matrix")
@@ -275,6 +277,8 @@ def _validate_compatibility_report(compatibility: dict[str, Any]) -> None:
         raise ReleaseEvidenceError("compatibility contract lacks protocolVersion")
     if not isinstance(mirrors.get("passed"), bool):
         raise ReleaseEvidenceError("compatibility mirror result is invalid")
+    if coverage.get("scope") != "installation-sources":
+        raise ReleaseEvidenceError("compatibility report lacks installation coverage")
     if coverage.get("status") not in {"pending", "ready-for-release-evidence"}:
         raise ReleaseEvidenceError("compatibility coverage status is invalid")
     if not isinstance(coverage.get("uncovered"), list):

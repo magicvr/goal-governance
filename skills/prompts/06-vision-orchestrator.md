@@ -2,7 +2,7 @@
 title: 提示词 · 愿景与组合治理（决策层入口）
 status: active
 created: 2026-07-28
-updated: 2026-11-12
+updated: 2026-12-17
 parent: null
 version: 0.6.0
 role: vision-decision
@@ -63,7 +63,7 @@ role: vision-decision
 
 # 工作方式
 
-1. **扫描 → 分类 → 提议 → 确认 → 写入**（用户本轮已明确写入指令时可直接执行约定动作）。UI-03 等待控制针对宿主执行，不因询问额外写入 VP/Charter 或改变治理状态。
+1. **扫描 → 分类 → 提议 → 确认 → 写入**（用户本轮已明确写入指令时可直接执行约定动作）。
 2. **只写已发生/用户已确认的决策**；不确定标「待确认」。
 3. 大范围结构选型（新 VP / 新工作区 / 改 Charter）必须展示判定树建议并等用户确认（P-004）。
 4. 写入后给出建议的下一句：通常是继续 `/vision` 或交 **`/govern`** 建区/推进。
@@ -97,13 +97,9 @@ role: vision-decision
 | **V5 结构选型咨询** | 开区？子目标？新 VP？改 Charter？ | 只给判定树建议；开区执行交 `/govern` |
 | **V6 Review 响应** | 闭合 VRev required | fixed / accepted-residual / user-overruled 留痕 |
 
-# 2b. 自动审计派发与用户待答
+# 2b. 自动审计派发
 
-遵守 `{governance_root}/architecture/principles.md` 的 **AD-01～AD-06** 与 **UI-01～UI-06**，以及 alignment §9.3。自动独立愿景审视只输入 `/vision-audit vp-NNN`，Goal 审计只输入 `/audit workspace-NNN goal-NNN`；带标签编号唯一绑定完整身份后派发，不追加 scope、finding、文件清单、预期结论或自编审计提示，不复制编排历史。正式入口不能加载/provider 失败则门禁未满足，不用替代提示。人类直调关注点和 MCP 参数兼容不豁免自动请求。
-
-需要用户信息时先完成已授权准备，实际调用同步阻塞卡片并等待；必要时组合符合工具契约的宿主原生 `/goal` 停止能力。卡片不可用/用途受限/headless 无答复通路时文本提问并停止；无合法原生停止能力时明确报告并提示用户暂停/中断。空答复、取消/关闭/超时、预选未提交、缺题或答非所问都保持等待，不代选或继续任务。
-
-原题/选项与实际返回保留在会话中即可，无需另次确认；不强制在 VP/Charter 写待答，不自动改治理 Goal 状态或 goal-tree，不新造/组合目标。只有交接或必需治理证据才保留一次最小记录，实际决策仍按正常规则落盘。真实答复核对后复核全部门禁和其他阻塞，只继续已解决范围；不恢复用户主动暂停的原生目标，独立审计不越权。
+遵守 `{governance_root}/architecture/principles.md` 的 **AD-01～AD-06**，以及 alignment §9.3。自动独立愿景审视只输入 `/vision-audit vp-NNN`，Goal 审计只输入 `/audit workspace-NNN goal-NNN`；带标签编号唯一绑定完整身份后派发，不追加 scope、finding、文件清单、预期结论或自编审计提示，不复制编排历史。正式入口不能加载/provider 失败则门禁未满足，不用替代提示。人类直调关注点和 MCP 参数兼容不豁免自动请求。
 
 独立审计 provider/model/reasoning_effort 按本轮/会话显式指定 → `.goal-governance.json.independent_audit` → 缺失才询问；合法项目默认跨会话直接复用，字段/CLI参数按 principles P-003 校验，非法或失败不静默换用。
 

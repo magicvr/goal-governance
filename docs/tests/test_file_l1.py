@@ -158,7 +158,8 @@ class FileChannelL1Tests(unittest.TestCase):
         self.assertIn("files", channels)
         files = channels["files"]
         self.assertEqual(files["status"], "first-class")
-        self.assertEqual(set(files["evidenceLevels"]), {"L1", "L2", "L3"})
+        for name in ("files", "mcp"):
+            self.assertEqual(set(channels[name]["evidenceLevels"]), {"L1", "L2"})
         self.assertEqual(set(files["entrypoints"]), set(kernel.ENTRYPOINT_NAMES))
         # File 通道不依赖 MCP 运行时：声明 File-classic（无 Docker / 无 MCP）可用。
         self.assertIn("File-classic", files["runtime"])
