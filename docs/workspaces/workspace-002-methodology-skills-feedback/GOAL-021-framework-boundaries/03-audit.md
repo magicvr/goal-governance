@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-17
 updated: 2026-12-18
-version: 0.1.5
+version: 0.1.8
 ---
 
 # 审计索引 · GOAL-021
@@ -21,3 +21,6 @@ version: 0.1.5
 | A-006 | 2026-12-18 | self | S5 与 S6 工程候选 | pass | 0 | [工程候选自审](03-audit/A-006-candidate.md) |
 | A-007 | 2026-12-18 | independent | S5 一致性修订与 S6 工程候选 | pass | 0 | [S6 工程候选独立审计](03-audit/A-007-s6-candidate.md) |
 | A-008 | 2026-12-18 | self | S6 cross 响应与退出 | pass | 0 | [响应 A-007 并审视 S6 退出](03-audit/A-008-response.md) |
+| A-009 | 2026-12-18 | self | S7 正式发行及交付事实 | pass | 0 | [正式交付自审与 S7 关门前核对](03-audit/A-009-release.md) |
+| A-010 | 2026-12-18 | independent | S7 正式发行、消费核验与关门准备 | pass | 0 | [S7 正式发行独立审计](03-audit/A-010-s7-close.md) |
+| A-011 | 2026-12-18 | self | S7 响应及关门 | pass | 0 | [响应 A-010 与关门核对](03-audit/A-011-close.md) |
