@@ -8,7 +8,7 @@ primary_plan: VP-002-methodology-skills-feedback-evolution
 serves_summary: delivery Root；服务 VP-002 / vision-goal-governance@0.2.0；承接真实项目与消费方反馈修正协议与 Skills
 created: 2026-07-31
 updated: 2026-12-18
-version: 0.14.52
+version: 0.14.53
 progress: 67%
 ---
 
@@ -16,7 +16,7 @@ progress: 67%
 
 ## 概述
 
-R3 本次由 [GOAL-022](../GOAL-022-open-issue-continuity/00-meta.md) 承接 #48，核对开放议题与研究意见能否在立项前后持续找回。当前为[S1 三方独立研究](../GOAL-022-open-issue-continuity/attachments/README.md)，R3 继续进行。
+R3 本次由 [GOAL-022](../GOAL-022-open-issue-continuity/00-meta.md) 承接 #48，研究目标到议题、议题到议题的显式引用与按需召回。当前为[S1 三方首稿及范围回应](../GOAL-022-open-issue-continuity/attachments/README.md)，R3 继续进行。
 
 [GOAL-020](../GOAL-020-goal-drift-detection/00-meta.md) 已done/100%（D-002/E-006），完成父子目标漂移防护、六入口/MCP消费与v0.16.0正式发布验收。A-002/A-005指定Grok独立审计pass，A-003/A-006响应后开放required/recommended0；正式九资产/安装/GHCR源绑定通过，收据与关门记录走后续dev文档PR。仅交付本轮有界修复，Root/R3/VP长期active、Root67%保持。
 
@@ -94,7 +94,7 @@ R3 本次由 [GOAL-022](../GOAL-022-open-issue-continuity/00-meta.md) 承接 #48
 | [GOAL-019-independent-audit-lifecycle](../GOAL-019-independent-audit-lifecycle/00-meta.md) | 独立审计与探索子代理的运行边界修正及发布 | done |
 | [GOAL-020-goal-drift-detection](../GOAL-020-goal-drift-detection/00-meta.md) | 父子目标漂移的漏审根因、防护与发布 | done |
 | [GOAL-021-framework-boundaries](../GOAL-021-framework-boundaries/00-meta.md) | 框架职责边界研究、修订与正式交付 | done |
-| [GOAL-022-open-issue-continuity](../GOAL-022-open-issue-continuity/00-meta.md) | 开放议题的找回、意见追溯与结项后延续研究 | active |
+| [GOAL-022-open-issue-continuity](../GOAL-022-open-issue-continuity/00-meta.md) | 目标与议题的显式引用及按需上下文召回研究 | active |
 
 ## 备注
 

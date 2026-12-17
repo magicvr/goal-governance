@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.1.2
+version: 0.1.3
 ---
 
 # 审计记录 · GOAL-022
@@ -15,3 +15,4 @@ version: 0.1.2
 |---|---|---|---|---|---|
 | [A-001](03-audit/A-001-setup.md) | 2026-12-18 | self | S0 初始准备呈审 | pass | 0 |
 | [A-002](03-audit/A-002-first.md) | 2026-12-18 | self | S1 研究助手本人交回 | pass | 0 |
+| [A-003](03-audit/A-003-scope.md) | 2026-12-18 | self | S1 范围变更与研究助手回应 | pass | 0 |
