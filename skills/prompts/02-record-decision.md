@@ -2,7 +2,7 @@
 title: 提示词 · 记录决策
 status: active
 created: 2026-07-18
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 0.9.0
 role: primitive
@@ -34,9 +34,9 @@ role: primitive
 # 任务
 为指定目标在 `01-decision/` 创建真实决策并更新 `01-decision.md` 索引：写清「决定了什么」与「为什么」。
 
-# 真实裁决与待答
+# 真实裁决
 
-遵守 `{governance_root}/architecture/principles.md#user-input-wait` 的 UI-01～UI-06：实际调用同步卡片并等待，必要时组合合法的宿主原生 `/goal` 停止能力；空答复、取消、未提交预选或答非所问不得写成 accepted 决策。原问题和 proposed 提案保留在会话中即可，不为等待自动改治理 blocked 或同步目标树。真实答复逐题核对后才记录决定、来源和适用范围；部分答复不替代未答部分，不凭权限批准或工具 exit 0 推定用户选择。
+仅记录用户实际作出的决定、来源和适用范围，不凭工具成功推定用户选择。
 
 # 用户输入（缺项先确认）
 - 目标 ID / 路径：

@@ -1,8 +1,8 @@
 {
- "schemaId": "https://github.com/magicvr/goal-governance/schema/skills-consumer-compatibility-matrix/v1",
+ "schemaId": "https://github.com/magicvr/goal-governance/schema/skills-consumer-compatibility-matrix/v2",
  "format": "goal-governance.skills-consumer-compatibility-matrix",
- "formatVersion": "1.0.0",
- "candidateRevision": "v0.16.0",
+ "formatVersion": "2.0.0",
+ "candidateRevision": "v0.17.0",
  "canonicalContractPath": "docs/contracts/skills-consumer-contract.json",
  "protocol": {
   "current": "0.1.0",
@@ -33,143 +33,62 @@
   {
    "id": "claude-code-cli",
    "kind": "host-adapter",
-   "host": {
-    "product": "Claude Code CLI",
-    "version": "2.1.323",
-    "platform": "Windows 11",
-    "installationSurface": ".claude/skills/govern and .claude/skills/audit and vision skill/prompt"
-   },
    "supportsProtocol": {
     "minInclusive": "0.1.0",
     "maxExclusive": "0.2.0"
    },
    "supportCommitment": "committed",
-   "contractVerificationStatus": "verified",
    "entrypoints": [
-    {
-     "name": "govern",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/claude-code-cli-govern-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "audit",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/claude-code-cli-audit-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "vision",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/claude-code-cli-vision-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "vision-audit",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/claude-code-cli-vision-audit-2026-11-16-r2.json"
-     ]
-    }
-   ],
-   "evidenceScope": "GOAL-020 S3 current-source isolated entry/ledger captures, 2026-11-16. Clean direct formal commands; fixture omits optional orchestrator dispatcher default. Actual report+index and write boundary checked. Compatibility pass proves entry dispatch only; goal-drift negative/positive scenario opinions are separate. L0 representative evidence, not universal semantic detection, human UI submission or system-level enforcement. Failed/stale preliminary attempts retained outside selected set."
+    "govern",
+    "audit",
+    "vision",
+    "vision-audit"
+   ]
   },
   {
    "id": "grok-build-cli",
    "kind": "host-adapter",
-   "host": {
-    "product": "Grok Build CLI",
-    "version": "1.0.77 (50ca579fa996)",
-    "platform": "Windows 11",
-    "installationSurface": ".grok/skills/govern and .grok/skills/audit and vision skill/prompt"
-   },
    "supportsProtocol": {
     "minInclusive": "0.1.0",
     "maxExclusive": "0.2.0"
    },
    "supportCommitment": "committed",
-   "contractVerificationStatus": "verified",
    "entrypoints": [
-    {
-     "name": "govern",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/grok-build-cli-govern-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "audit",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/grok-build-cli-audit-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "vision",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/grok-build-cli-vision-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "vision-audit",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/grok-build-cli-vision-audit-2026-11-16-r2.json"
-     ]
-    }
-   ],
-   "evidenceScope": "GOAL-020 S3 current-source isolated entry/ledger captures, 2026-11-16. Clean direct formal commands; fixture omits optional orchestrator dispatcher default. Actual report+index and write boundary checked. Compatibility pass proves entry dispatch only; goal-drift negative/positive scenario opinions are separate. L0 representative evidence, not universal semantic detection, human UI submission or system-level enforcement. Failed/stale preliminary attempts retained outside selected set."
+    "govern",
+    "audit",
+    "vision",
+    "vision-audit"
+   ]
   },
   {
    "id": "github-copilot-cli",
    "kind": "host-adapter",
-   "host": {
-    "product": "GitHub Copilot CLI",
-    "version": "1.0.110",
-    "platform": "Windows 11",
-    "installationSurface": "%APPDATA%/npm/@github/copilot and vision skill/prompt"
-   },
    "supportsProtocol": {
     "minInclusive": "0.1.0",
     "maxExclusive": "0.2.0"
    },
    "supportCommitment": "committed",
-   "contractVerificationStatus": "verified",
    "entrypoints": [
-    {
-     "name": "govern",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/github-copilot-cli-govern-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "audit",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/github-copilot-cli-audit-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "vision",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/github-copilot-cli-vision-2026-11-16-r2.json"
-     ]
-    },
-    {
-     "name": "vision-audit",
-     "status": "runtime-verified",
-     "evidence": [
-      "docs/releases/runtime/v0.16.0/github-copilot-cli-vision-audit-2026-11-16-r2.json"
-     ]
-    }
-   ],
-   "evidenceScope": "GOAL-020 S3 current-source isolated entry/ledger captures, 2026-11-16. Clean direct formal commands; fixture omits optional orchestrator dispatcher default. Actual report+index and write boundary checked. Compatibility pass proves entry dispatch only; goal-drift negative/positive scenario opinions are separate. L0 representative evidence, not universal semantic detection, human UI submission or system-level enforcement. Failed/stale preliminary attempts retained outside selected set."
+    "govern",
+    "audit",
+    "vision",
+    "vision-audit"
+   ]
+  },
+  {
+   "id": "codex-cli",
+   "kind": "host-adapter",
+   "supportsProtocol": {
+    "minInclusive": "0.1.0",
+    "maxExclusive": "0.2.0"
+   },
+   "supportCommitment": "committed",
+   "entrypoints": [
+    "govern",
+    "audit",
+    "vision",
+    "vision-audit"
+   ]
   }
  ],
  "deliveryChannels": [
@@ -178,8 +97,7 @@
    "status": "first-class",
    "evidenceLevels": [
     "L1",
-    "L2",
-    "L3"
+    "L2"
    ],
    "entrypoints": [
     "vision",
@@ -187,16 +105,15 @@
     "govern",
     "audit"
    ],
-   "runtime": "skills zip + install 脚本；File-classic 可用",
-   "notes": "VP-004 R1：生产仓自举权威；L1 证据直接驱动 File 资产"
+   "runtime": "skills zip + install 脚本；File-classic（无 Docker / 无 MCP）可用",
+   "notes": "生产仓自举权威；L1 证据直接驱动 File 资产，禁止 MCP mock 顶替"
   },
   {
    "channel": "mcp",
    "status": "first-class",
    "evidenceLevels": [
     "L1",
-    "L2",
-    "L3"
+    "L2"
    ],
    "entrypoints": [
     "vision",
@@ -204,8 +121,8 @@
     "govern",
     "audit"
    ],
-   "runtime": "MCP stdio 进程（Python 3，零第三方依赖；Docker 可选）",
-   "notes": "VP-004 R1：四入口工具等价；不替代仓内实例真相；L3 证据为宿主入口面（MCP 进程面由 L1/L2 覆盖）"
+   "runtime": "MCP stdio 进程（Python 3，零第三方运行时依赖；Docker 可选）",
+   "notes": "MCP Server 协议、进程及四入口指引由确定性测试验证。宿主侧 AI 运行按需另行记录。"
   }
  ]
 }

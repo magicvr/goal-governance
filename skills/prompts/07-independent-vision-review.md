@@ -2,7 +2,7 @@
 title: 提示词 · 独立 Vision Review
 status: active
 created: 2026-07-28
-updated: 2026-11-12
+updated: 2026-12-17
 parent: null
 version: 0.4.0
 role: independent-vision-review
@@ -52,8 +52,6 @@ role: independent-vision-review
 合法命令不要求用户补 scope、audit_type、finding、日期或 auditor 表单。自主扫描目标 VP、Charter、规划绑定和愿景台账等适用证据，独立形成审计 scope；不能按编排器附加的阶段、finding、文件清单或结论预期限制视角，也不能复制编排历史。人类明确直调可给关注点，自动附言不能伪装成该授权。
 
 # 需要用户信息时
-
-执行 P-004 的 UI-01～UI-06：实际调用同步阻塞卡片并等待；必要时组合符合工具契约的宿主原生 `/goal` 停止能力。不可用/用途受限/headless 无答复通路则文本提问并停止；无合法原生停止能力时如实报告并提示用户暂停/中断。空返回/取消/关闭/超时、缺题、预选未提交均未答，不代选、不继续执行。待答保留在会话中，不为询问自动改治理 Goal blocked、执行索引或 goal-tree；不越权改 meta/Charter/VP。仅交接或必需证据时在自身权限保留一次最小记录，真实答复核对后复核门禁，写盘失败仍不越过未答门禁。
 
 # 人类直调输入（自动合法命令不要求填表）
 

@@ -57,7 +57,7 @@ class ContractDeliveryChannelsTests(unittest.TestCase):
         self.assertEqual(set(channels), {"files", "mcp"})
         for channel, item in channels.items():
             self.assertEqual(item["status"], "first-class")
-            self.assertEqual(set(item["evidenceLevels"]), {"L1", "L2", "L3"})
+            self.assertEqual(set(item["evidenceLevels"]), {"L1", "L2"})
             self.assertEqual(set(item["entrypoints"]), set(kernel.ENTRYPOINT_NAMES))
 
     def test_format_version_bumped_for_split(self) -> None:

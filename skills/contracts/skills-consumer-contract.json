@@ -59,8 +59,7 @@
    "status": "first-class",
    "evidenceLevels": [
     "L1",
-    "L2",
-    "L3"
+    "L2"
    ],
    "entrypoints": [
     "vision",
@@ -76,8 +75,7 @@
    "status": "first-class",
    "evidenceLevels": [
     "L1",
-    "L2",
-    "L3"
+    "L2"
    ],
    "entrypoints": [
     "vision",
@@ -86,7 +84,7 @@
     "audit"
    ],
    "runtime": "MCP stdio 进程（Python 3，零第三方运行时依赖；Docker 可选）",
-   "notes": "四治理入口工具等价；不替代仓内实例真相；commit 不入工具集；L3 证据为宿主入口面（MCP 进程面由 L1/L2 确定性覆盖）"
+   "notes": "MCP Server 协议、进程及四入口指引由确定性测试验证。宿主侧 AI 运行按需另行记录。"
   }
  ],
  "templateSet": {
@@ -113,7 +111,7 @@
     "vision-audit"
    ],
    "supportCommitment": "committed",
-   "verificationStatus": "verified"
+   "verificationStatus": "unverified"
   },
   {
    "id": "grok-build-cli",
@@ -128,7 +126,7 @@
     "vision-audit"
    ],
    "supportCommitment": "committed",
-   "verificationStatus": "verified"
+   "verificationStatus": "unverified"
   },
   {
    "id": "github-copilot-cli",
@@ -143,7 +141,22 @@
     "vision-audit"
    ],
    "supportCommitment": "committed",
-   "verificationStatus": "verified"
+   "verificationStatus": "unverified"
+  },
+  {
+   "id": "codex-cli",
+   "supportsProtocol": {
+    "minInclusive": "0.1.0",
+    "maxExclusive": "0.2.0"
+   },
+   "entrypoints": [
+    "govern",
+    "audit",
+    "vision",
+    "vision-audit"
+   ],
+   "supportCommitment": "committed",
+   "verificationStatus": "unverified"
   }
  ]
 }

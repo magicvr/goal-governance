@@ -2,7 +2,7 @@
 title: 提示词 · 独立交叉审计
 status: active
 created: 2026-07-18
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 0.8.0
 role: independent-audit
@@ -60,8 +60,6 @@ role: independent-audit
 身份校验只能读取候选目录名、目标树身份列和 meta 的 frontmatter 字段；使用限定字段的检索或止于 frontmatter 结束的读取。校验成功前，不整篇 Read `00-meta.md`，不打开 `01-decision`、`02-execution`、`03-audit` 索引/正文。发现 id 不符立即返回，不能把“为了校验”扩大成同时读取三份索引。
 
 # 需要用户信息时
-
-执行 P-004 的 UI-01～UI-06：实际调用同步阻塞卡片并等待；必要时组合符合工具契约的宿主原生 `/goal` 停止能力。不可用/用途受限/headless 无答复通路则文本提问并停止；无合法原生停止能力时如实报告并提示用户暂停/中断。空返回/取消/关闭/超时、缺题、预选未提交均未答，不代选、不继续执行。待答保留在会话中，不为询问自动改治理 Goal blocked、执行索引或 goal-tree；不越权改 meta/Charter/VP。仅交接或必需证据时在自身权限保留一次最小记录，真实答复核对后复核门禁，写盘失败仍不越过未答门禁。
 
 # 人类直调输入（自动合法命令不要求填表）
 

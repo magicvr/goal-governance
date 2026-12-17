@@ -287,6 +287,8 @@ class SkillsPackWorkflowContractTests(unittest.TestCase):
         # Job definition line ("  publish:") is unique; header comments also
         # mention publish:/gh release create and must not pollute the block.
         publish_block = workflow.split("\n  publish:")[1]
+        self.assertLess(publish_block.index("verify_release_assets.py"),
+                        publish_block.index("docker/build-push-action@v6"))
         self.assertIn("packages: write", publish_block)
         self.assertIn("docker/login-action@v3", publish_block)
         self.assertIn("registry: ghcr.io", publish_block)
@@ -308,34 +310,15 @@ class SkillsPackWorkflowContractTests(unittest.TestCase):
             publish_block.index("gh release create"),
         )
 
-    def test_pack_job_pins_evidence_consistency_gate(self) -> None:
-        """M-001 (A-016): the pack job must run the L3 evidence consistency
-        check before tests/pack, so a stale behavior source fails the build."""
+    def test_pack_checks_installation_sources_without_host_captures(self) -> None:
         workflow = (REPO_ROOT / ".github/workflows/skills-pack-release.yml").read_text(
             encoding="utf-8"
         )
-        pack_block = workflow.split("\n  publish:")[0]
-        self.assertIn("Evidence consistency gate (M-001)", pack_block)
-        self.assertIn("capture_runtime_evidence.py --check", pack_block)
-        self.assertIn(
-            "--evidence-dir docs/releases/runtime/v0.16.0",
-            pack_block,
-        )
-        # The gate must run after deps are installed (jsonschema) and before
-        # the pack unit tests and before packing.
-        self.assertIn("Install check dependencies", pack_block)
-        self.assertLess(
-            pack_block.index("Install check dependencies"),
-            pack_block.index("capture_runtime_evidence.py --check"),
-        )
-        self.assertLess(
-            pack_block.index("capture_runtime_evidence.py --check"),
-            pack_block.index("Run pack unit tests"),
-        )
-        self.assertLess(
-            pack_block.index("capture_runtime_evidence.py --check"),
-            pack_block.index("Pack skills + core zips"),
-        )
+        self.assertNotIn("capture_runtime_evidence", workflow)
+        self.assertNotIn("releases/runtime", workflow)
+        pack = workflow.split("\n  publish:")[0]
+        self.assertLess(pack.index("compatibility_report.py --require-ready"),
+                        pack.index("Pack skills + core zips"))
 
 
 if __name__ == "__main__":

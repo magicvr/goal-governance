@@ -3,7 +3,7 @@ doc_type: vision-alignment
 title: 愿景对齐契约与门禁
 status: active
 created: 2026-07-28
-updated: 2026-11-16
+updated: 2026-12-17
 version: 0.14.0
 parent: null
 ---
@@ -277,11 +277,11 @@ Charter `version` 是**战略对齐版本**，不是每次文档编辑的版本�
 
 独立愿景审视**必须**走 `/vision-audit`；Goal 交叉审计走 `/audit`。两台账不得混写。
 
-### 9.3 自动派发与用户待答边界
+### 9.3 自动派发与独立审计边界
 
 自动调用独立 Vision Review provider 时，遵守 [P-003 · AD-01～AD-06](../architecture/principles.md#audit-dispatch)，语义正文仅为 `/vision-audit vp-NNN`；带标签 VP 选择器（小写 `vp-` 加 1～3 位编号）按 [workspace-protocol §2.7](../architecture/workspace-protocol.md) 唯一解析为完整 VP id，不能追加 scope、finding、文件清单或编排器自编提示词，不能复制编排历史。审计员自主判断范围并形成正式 scope；人类直接提出关注点不受自动派发白名单扩张限制。
 
-愿景编排与愿景审计中的询问同样遵守 [P-004 · UI-01～UI-06](../architecture/principles.md#user-input-wait)：同步阻塞卡片实际调用并等待，必要时组合符合工具契约的宿主原生 `/goal` 停止能力；缺答/空返回即停当前执行，不自动改治理 Goal 或 Charter/VP 状态，不为等待创建/组合目标。会话原题/待答即可，只有交接或必需证据才保留一次最小记录；独立审计只在 VRev/索引权限写意见。真实答复后核对门禁再继续，不将沉默当 residual，不绕过原生状态工具授权/阈值。provider/model/强度可从合法项目 `independent_audit` 复用，显式会话指定优先，失败不静默换用。
+独立审计只在 VRev 和索引权限内写意见。provider/model/强度可从合法项目 `independent_audit` 复用，显式会话指定优先，失败不静默换用。
 
 ## 10. 结构选型（摘要）
 

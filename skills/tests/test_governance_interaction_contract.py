@@ -38,24 +38,19 @@ def surfaces():
 class GovernanceInteractionContractTests(unittest.TestCase):
     def test_normative_rules_have_stable_unique_references(self):
         text = (ROOT / "docs/architecture/principles.md").read_text(encoding="utf-8")
-        for anchor in ("audit-dispatch", "user-input-wait"):
-            self.assertEqual(text.count(f'<a id="{anchor}"></a>'), 1)
-        for family in ("AD", "UI"):
-            rows = re.findall(rf"^\| {family}-(\d\d) · .+", text, re.MULTILINE)
-            self.assertEqual(rows, [f"{number:02}" for number in range(1, 7)])
+        self.assertEqual(text.count('<a id="audit-dispatch"></a>'), 1)
+        rows = re.findall(r"^\| AD-(\d\d) · .+", text, re.MULTILINE)
+        self.assertEqual(rows, [f"{number:02}" for number in range(1, 7)])
+        self.assertIn("不得以沉默", text)
+        self.assertIn("用户明确的停止要求", text)
 
-    def test_every_shipped_and_dogfood_entry_consumes_both_contracts(self):
+    def test_installed_entry_contracts(self):
         for source, installed in surfaces():
             for path in (source, installed):
                 with self.subTest(path=path.relative_to(ROOT).as_posix()):
                     text = read_rule_contract(path)
-                    for contract in ("AD-01～AD-06", "UI-01～UI-06"):
-                        self.assertIn(contract, text)
+                    self.assertIn("AD-01～AD-06", text)
                     self.assertIn("{governance_root}/architecture/principles.md", text)
-                    # Waiting controls the host task; it does not manufacture
-                    # a governance-state transition or repeated ledger writes.
-                    self.assertIn("无需另次确认", text)
-                    self.assertIn("宿主原生", text)
                     self.assertIn("independent_audit", text)
                     self.assertNotIn("将当前 active/draft Goal 置 blocked", text)
                     self.assertIn("配置存在时必须先读", text)
@@ -120,13 +115,13 @@ class GovernanceInteractionContractTests(unittest.TestCase):
                 self.assertIn("# 人类直调输入（自动合法命令不要求填表）", text)
                 self.assertIn("不要求", text)
                 self.assertIn("自主", text)
-                self.assertIn("UI-01～UI-06", text)
+                self.assertNotIn("user-input-wait", text)
                 self.assertLess(text.index("# 自动命令入口"), text.index("# 人类直调输入"))
         protocol = (ROOT / "docs/architecture/workspace-protocol.md").read_text(encoding="utf-8")
         for boundary in ("零匹配", "多匹配", "frontmatter id", "Q1", "Q2", "Q3", "符号链接逃逸"):
             self.assertIn(boundary, protocol)
 
-    def test_rule_templates_preserve_configurable_root_and_wait_contract(self):
+    def test_rule_templates_preserve_configurable_root_and_dispatch_contract(self):
         for name in (
             "skills/AGENTS.template.md", "skills/install/claude/AGENTS.md",
             "skills/install/copilot/copilot-instructions.md", ".github/copilot-instructions.md",
@@ -135,9 +130,7 @@ class GovernanceInteractionContractTests(unittest.TestCase):
                 text = read_rule_contract(ROOT / name)
                 rendered = text.replace("{{GOVERNANCE_ROOT}}", "governance").replace("{governance_root}", "governance")
                 self.assertIn("governance/architecture/principles.md#audit-dispatch", rendered)
-                self.assertIn("governance/architecture/principles.md#user-input-wait", rendered)
-                for boundary in ("无 Goal", "VP 不改 blocked", "写盘失败", "真实答复", "其他阻塞"):
-                    self.assertIn(boundary, rendered)
+                self.assertNotIn("user-input-wait", rendered)
 
     def test_thin_mcp_returns_guardrails_without_file_prompts_or_state_writes(self):
         with tempfile.TemporaryDirectory(prefix="gg-interaction-") as tmp:
@@ -162,7 +155,7 @@ class GovernanceInteractionContractTests(unittest.TestCase):
                     self.assertIsNone(structured["promptSha256"])
                     self.assertIn("architecture/governance-guide.md", structured["guidance"])
                     self.assertIn("缺失/不可读即停止", structured["guidance"])
-                    for boundary in ("AD-01～AD-06", "UI-01～UI-06", "/audit workspace-NNN goal-NNN", "/vision-audit vp-NNN", "空返回", "预选未提交", "真实答复", "独立审计只返回待答事实"):
+                    for boundary in ("AD-01～AD-06", "/audit workspace-NNN goal-NNN", "/vision-audit vp-NNN", "P-004", "授权范围", "独立审计不得越权"):
                         self.assertIn(boundary, structured["guidance"])
                     self.assertEqual(structured["readonly"], name in {"audit", "vision-audit"})
                     after = {p.relative_to(repo): p.read_bytes() for p in repo.rglob("*") if p.is_file()}
@@ -184,20 +177,20 @@ class GovernanceInteractionContractTests(unittest.TestCase):
                 self.assertFalse(schema["additionalProperties"])
                 self.assertTrue(all(p["type"] == "string" for p in schema["properties"].values()))
 
-    def test_execution_template_retains_questions_and_real_answer_provenance(self):
-        text = (ROOT / "docs/templates/goal-folder/02-execution.md").read_text(encoding="utf-8")
-        for field in ("问题 ID", "原题 / 选项", "影响范围 / 门禁", "原有阻塞", "恢复条件", "真实答复来源 / 内容"):
-            self.assertIn(field, text)
-        self.assertIn("不补默认选择或伪造提交", text)
-        self.assertIn("不要求每次询问写盘", text)
-        self.assertNotIn("将当前 active/draft Goal 置 blocked", text)
-
-    def test_wait_contract_targets_native_goals_and_respects_tool_preconditions(self):
-        text = (ROOT / "docs/architecture/principles.md").read_text(encoding="utf-8")
-        ui = text.split("### 4.0 ", 1)[1].split("### 4.1 ", 1)[0]
-        for boundary in ("宿主执行", "实际调用并等待", "不自动改变治理", "重复写盘", "blocked 连续阻塞阈值", "paused 用户明确请求"):
-            self.assertIn(boundary, ui)
-        self.assertNotIn("置 status: blocked", ui)
+    def test_no_host_execution_control_in_governance_surfaces(self):
+        paths = [ROOT / name for name in (
+            "AGENTS.md", ".github/copilot-instructions.md", "docs/vision/alignment.md",
+            "docs/templates/goal-folder/02-execution.md", "mcp/entries.py",
+        )]
+        paths.extend((ROOT / "docs/architecture").glob("*.md"))
+        paths.extend((ROOT / "skills/prompts").glob("*.md"))
+        paths.extend(path for pair in surfaces() for path in pair)
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertNotRegex(
+                    path.read_text(encoding="utf-8"),
+                    r"UI-0[1-6]|user-input-wait|同步阻塞卡片|原生停止能力|/goal pause|缺答即停|request_user_input",
+                )
 
 
 if __name__ == "__main__":

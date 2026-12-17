@@ -2,7 +2,7 @@
 title: 工作区与共享资料区协议
 status: active
 created: 2026-07-20
-updated: 2026-11-12
+updated: 2026-12-17
 parent: null
 version: 1.4.0
 ---
@@ -17,7 +17,7 @@ version: 1.4.0
 
 ## 1. 范围与术语
 
-项目配置除 `governance_root` 外，可声明 `independent_audit: {provider, model, reasoning_effort}`；合法值、会话覆盖优先级与失败规则见 [principles P-003](principles.md)。该设置不改变工作区布局或状态权威；安装/升级保留项目配置，不逐会话重问已登记值。宿主原生 `/goal` 的待答执行控制见 UI 契约，与本协议中的治理 Goal 生命周期分离。
+项目配置除 `governance_root` 外，可声明 `independent_audit: {provider, model, reasoning_effort}`；合法值、会话覆盖优先级与失败规则见 [principles P-003](principles.md)。该设置不改变工作区布局或状态权威；安装/升级保留项目配置，不逐会话重问已登记值。
 
 | 术语 | 含义 | 不是 |
 |------|------|------|
@@ -67,7 +67,7 @@ version: 1.4.0
 1. 先安全解析 governance_root，检测 canonical/legacy/mixed 布局；带标签命令必须在 canonical 显式布局解析。legacy 兼容入口不因此失效，但自动带标签选择器不能猜 legacy 对应的工作区编号，应停止询问。
 2. `/audit workspace-W goal-G` 只枚举 `workspaces/workspace-<NNN>-<slug>/workspace.md` 的声明定位工作区：按完整三位编号相等匹配，不能用字符串前缀或目录排序。匹配必须唯一，workspace.id 与目录一致，canonical_scope 指向本目录，Root 绑定与 plan 对齐合法。再在该区定位唯一 `GOAL-<NNN>-<slug>/00-meta.md`，核对 id=目录名、同区 parent 与 goal-tree；不得为消歧读取其他区目标正文。
 3. `/vision-audit vp-V` 在 `vision/plans/VP-<NNN>-<slug>.md` 按完整编号唯一匹配，核对 frontmatter id 与文件名及 Charter 对齐；由愿景审计入口自行扫描适用愿景资料，不改 Goal 状态或台账。
-4. 任何零匹配、多匹配、id/绑定不符、符号链接逃逸或仓外路径均 fail closed；停止派发并按 [P-004 · UI-01～UI-06](principles.md#user-input-wait) 询问，不能任选候选或拼自由提示词兜底。
+4. 任何零匹配、多匹配、id/绑定不符、符号链接逃逸或仓外路径均 fail closed；停止派发并报告解析失败，不能任选候选或拼自由提示词兜底。
 5. 解析成功后仍以完整 workspace_id + goal_id（Q1）或 VP id 为身份，文档 Q2、对话 Q3、区内 parent 均不变。带标签编号只是入口选择器，不能取代 §2.6 的限定引用。
 
 ## 3. Root Goal、纲领阶段与并行

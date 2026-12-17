@@ -2,7 +2,7 @@
 title: AGENTS · 目标治理 AI 规则（Claude Code）
 status: active
 created: 2026-07-18
-updated: 2026-11-16
+updated: 2026-12-17
 parent: null
 version: 0.19.0
 ---
@@ -128,7 +128,7 @@ Skills 与核心方法论**同级必备**；缺 architecture 视为不完整安�
 - 小目标可合并审视步骤、可跳过路线图槽位；不得省略可验证事实与关门前结论。
 - 实施事实 ≠ 实施流水账；审计须能指回证据。
 - 长流程默认在方案冻结、独立验证切片、required finding 闭合、关门前验证后创建 Git checkpoint；只暂存显式 owned paths，禁止 `git add -A`。用户可在任务开始时禁用；验证失败、路径含既有用户改动或 commit 失败时 fail closed。
-- 普通消费仓不承担 producer 的 compatibility matrix / runtime evidence / release evidence 门禁；默认消费安装只携带 consumer contract + schema。producer 发布门禁仍在生产仓 fail closed。
+- 普通消费仓不承担 生产仓的兼容矩阵与发行证据门禁；默认消费安装只携带 consumer contract + schema。producer 发布门禁仍在生产仓 fail closed。
 
 ### P-003 · 交叉审计与意见响应
 
@@ -181,16 +181,6 @@ Skills 与核心方法论**同级必备**；缺 architecture 视为不完整安�
 | 信息 residual、有界实验、信息冲突 | 按 P-005 字段要求问用户并留痕；不得静默推断 |
 
 已有 independent 而无 self 不再单独触发询问：`independent` 不固定要求 self，`cross` 必须有 self。required finding、冲突、residual / overruled 与信息冲突仍必须由用户裁决。
-
-### 用户询问与缺答暂停（UI-01～UI-06）
-
-停止对象是宿主原生 `/goal` / 自动续跑或当前执行。实际调用同步卡片并等待，必要时组合合法的原生停止能力，遵守工具授权、blocked 阈值、paused 前置条件；**无需另次确认**，但不绕过宿主限制。等待不自动改变治理 GOAL 状态，不额外写执行索引、目标树或父级投影，不为等待新建或组合目标。
-
-全文 `docs/architecture/principles.md#user-input-wait`。有可用且允许的同步阻塞询问卡片时必须使用；选择题给 2～3 个互斥方案、AI 推荐及取舍，保留自由输入。卡片不可用/用途受限/headless 无真人答复通路时文本提问并停止，不以异步询问替代阻塞。
-
-发问后等待真实答复；空返回/取消/关闭/超时、缺题、答非所问、预选未提交或仅展示成功均未答，不补默认。原题/选项与实际返回保留在会话中即可；仅交接或必需治理证据才保留一次最小记录。无 Goal 仍等待，VP 不改 blocked；无合法原生停止机制时如实报告并提示用户暂停/中断，不冒称已停止。治理真实交付阻塞另行判断；独立审计不越权改 meta，写盘失败也不越过未答门禁。
-
-空卡片返回后停止，不继续实施/放行/关门或其他工作，不将沉默当 residual/overruled。自动续跑先检查会话待答并保持合法停止，不轮询重问或重复写盘；真实答复逐题核对后复核全部门禁与其他阻塞，只继续已解决范围，不自动恢复治理 active/done 或用户主动暂停的原生目标。
 
 ### P-005 · 信息就绪与未知项门禁
 
