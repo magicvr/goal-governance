@@ -167,7 +167,7 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             report["matrix"]["previousProtocolStatus"],
             "not-applicable-first-supported-protocol",
         )
-        self.assertEqual(report["matrix"]["candidateRevision"], "v0.17.0")
+        self.assertEqual(report["matrix"]["candidateRevision"], "v0.18.0")
         coverage = report["coverage"]
         self.assertEqual(coverage["scope"], "installation-sources")
         self.assertEqual(coverage["uncovered"], [])
@@ -234,7 +234,7 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
         self.assertIsNone(evidence["source"]["annotatedTag"])
         self.assertIsNone(evidence["source"]["tagObject"])
         self.assertEqual(evidence["protocol"]["version"], "0.1.0")
-        self.assertEqual(evidence["protocol"]["candidateRevision"], "v0.17.0")
+        self.assertEqual(evidence["protocol"]["candidateRevision"], "v0.18.0")
         self.assertIn("checksPassed", evidence)
         schema = json.loads(
             (REPO_ROOT / "docs/releases/release-evidence.schema.json").read_text(

@@ -4,13 +4,17 @@ status: active
 created: 2026-07-31
 updated: 2026-12-18
 parent: null
-version: 0.68.7
+version: 0.68.8
 ---
 
 # Goal Tree
 
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
+
+## 2026-12-18 · GOAL-022 进入 S6
+
+[D-007](GOAL-022-open-issue-continuity/01-decision/D-007-release.md) 登记 S5 验收与正式交付授权。目标 active，发行及消费验证后依次反馈 #48、审计并关门。
 
 ## 2026-12-18 · GOAL-022 交叉审计呈审
 

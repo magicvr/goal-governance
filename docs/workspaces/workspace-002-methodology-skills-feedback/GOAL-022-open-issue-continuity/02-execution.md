@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.1.9
+version: 0.1.10
 ---
 
 # 执行记录 · GOAL-022
@@ -24,3 +24,4 @@ version: 0.1.9
 | [E-009](02-execution/E-009-candidate.md) | 2026-12-18 | 工程候选与发行前验证 |
 | [E-010](02-execution/E-010-start-cross.md) | 2026-12-18 | 核销 I-010，进入 S5 |
 | [E-011](02-execution/E-011-cross.md) | 2026-12-18 | 核对独立会话、正式意见和响应 |
+| [E-012](02-execution/E-012-start-release.md) | 2026-12-18 | 核实 S5 验收及发行基线 |
