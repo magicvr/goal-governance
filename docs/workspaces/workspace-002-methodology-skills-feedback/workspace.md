@@ -10,12 +10,12 @@ plan_refs: VP-002-methodology-skills-feedback-evolution
 primary_plan: VP-002-methodology-skills-feedback-evolution
 created: 2026-07-31
 updated: 2026-12-17
-version: 0.6.13
+version: 0.6.14
 ---
 
 # 工作区上下文 · 方法论与 Skills 反馈演进
 
-GOAL-021 已进入 S1 三方独立研究。[GOAL-021 共同入口](GOAL-021-framework-boundaries/attachments/README.md)
+GOAL-021 已验收 S1，进入 S2 共同讨论。[GOAL-021 共同入口](GOAL-021-framework-boundaries/attachments/README.md)
 
 最近完成：[GOAL-020-goal-drift-detection](GOAL-020-goal-drift-detection/00-meta.md)，父子目标漂移防护及v0.16.0正式资产验收；D-002/E-006结项，指定Grok S3/S4独立意见pass、全部finding已响应。Root/R3/VP长期active，下一编号GOAL-022；状态以目标meta和goal-tree为准。
 
