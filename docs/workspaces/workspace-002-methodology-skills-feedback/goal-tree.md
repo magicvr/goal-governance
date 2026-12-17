@@ -4,13 +4,17 @@ status: active
 created: 2026-07-31
 updated: 2026-12-18
 parent: null
-version: 0.68.3
+version: 0.68.4
 ---
 
 # Goal Tree
 
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
+
+## 2026-12-18 · GOAL-022 草案验收及正式实施
+
+[D-005](GOAL-022-open-issue-continuity/01-decision/D-005-implementation.md) 登记草案验收与最小实施授权。S4 工程候选与自审，本轮止于独立审计前。Root R3 继续。
 
 ## 2026-12-18 · GOAL-022 议题协议草案呈审
 
