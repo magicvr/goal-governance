@@ -22,3 +22,4 @@ version: 0.1.6
 | E-007 | 2026-12-17 | recorded | [交付检查点](02-execution/E-007-review.md) |
 | E-008 | 2026-12-17 | recorded | [S4 研究验收与工程定界](02-execution/E-008-scope.md) |
 | E-009 | 2026-12-18 | recorded | [S5 实施和 S6 工程验证](02-execution/E-009-revision.md) |
+| E-010 | 2026-12-18 | recorded | [首次正式独立审计未完成](02-execution/E-010-interruption.md) |
