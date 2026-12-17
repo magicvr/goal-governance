@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.1.11
+version: 0.1.12
 ---
 
 # 执行记录 · GOAL-022
@@ -27,3 +27,4 @@ version: 0.1.11
 | [E-012](02-execution/E-012-start-release.md) | 2026-12-18 | 核实 S5 验收及发行基线 |
 | [E-013](02-execution/E-013-pack.md) | 2026-12-18 | 双平台检查、合并与标签打包 |
 | [E-014](02-execution/E-014-release.md) | 2026-12-18 | 正式发行、消费验证与 Issue 回执 |
+| [E-015](02-execution/E-015-close.md) | 2026-12-18 | 独立关门审计及意见响应 |

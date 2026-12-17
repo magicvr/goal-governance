@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.2.7
+version: 0.2.8
 ---
 
 # 决策与信息需求 · GOAL-022
@@ -24,6 +24,8 @@ version: 0.2.7
 [D-006 · 验收 S4 并授权 S5 独立交叉审计](01-decision/D-006-cross.md)（2026-12-18）
 
 [D-007 · 验收 S5 并授权正式发行、反馈及关门](01-decision/D-007-release.md)（2026-12-18）
+
+[D-008 · 依据连续授权完成验收及结项](01-decision/D-008-close.md)（2026-12-18）
 
 ## 信息需求
 

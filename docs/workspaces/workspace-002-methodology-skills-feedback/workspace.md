@@ -10,12 +10,12 @@ plan_refs: VP-002-methodology-skills-feedback-evolution
 primary_plan: VP-002-methodology-skills-feedback-evolution
 created: 2026-07-31
 updated: 2026-12-18
-version: 0.6.27
+version: 0.6.28
 ---
 
 # 工作区上下文 · 方法论与 Skills 反馈演进
 
-当前 [GOAL-022](GOAL-022-open-issue-continuity/00-meta.md) 在 Root R3 下独立承接 #48。[共同研究入口](GOAL-022-open-issue-continuity/attachments/README.md)已收齐两份复核，S3 草案已验收，S4 已验收，S5 交叉审计已验收，S6 已发行 v0.18.0 并关闭 #48，待关门独审与响应。下一编号 GOAL-023。
+[GOAL-022](GOAL-022-open-issue-continuity/00-meta.md) 已完成 v0.18.0 正式交付、#48 回复与关闭及独立关门审计，见[结项记录](GOAL-022-open-issue-continuity/01-decision/D-008-close.md)。Root R3 继续接收反馈。下一编号 GOAL-023。
 
 最近完成的 [GOAL-021](GOAL-021-framework-boundaries/00-meta.md) 已随 v0.17.0 交付两项修订，S0～S7 全部完成。[共同研究入口](GOAL-021-framework-boundaries/attachments/README.md)与[正式发行记录](GOAL-021-framework-boundaries/02-execution/E-012-release.md)可分别查阅。
 

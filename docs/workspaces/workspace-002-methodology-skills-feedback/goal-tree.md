@@ -4,13 +4,17 @@ status: active
 created: 2026-07-31
 updated: 2026-12-18
 parent: null
-version: 0.68.9
+version: 0.68.10
 ---
 
 # Goal Tree
 
 > 工作区：`workspace-002-methodology-skills-feedback` · `primary_plan` = VP-002 · `vision_role` = delivery  
 > 目标状态真相仅本目录五件套 + 本文件；不汇总 progress 到愿景目录。
+
+## 2026-12-18 · GOAL-022 正式结项
+
+[A-010](GOAL-022-open-issue-continuity/03-audit/A-010-close-out.md) 独审通过，[A-011](GOAL-022-open-issue-continuity/03-audit/A-011-close.md) 已响应，开放必改 0。依据 [D-008](GOAL-022-open-issue-continuity/01-decision/D-008-close.md) 标为 done。v0.18.0 已发行，#48 已按 completed 关闭。Root R3 与 VP-002 保持 active。
 
 ## 2026-12-18 · GOAL-022 正式交付
 
@@ -554,7 +558,7 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 ├── GOAL-019-independent-audit-lifecycle      [done] 独立审计与探索子代理的运行边界修正及发布 progress 100%（S1～S4完成，v0.15.1正式发布）
 ├── GOAL-020-goal-drift-detection            [done] 父子目标漂移的漏审根因、防护与发布 progress 100%（S1～S4完成，v0.16.0正式验收）
 ├── GOAL-021-framework-boundaries  [done] 框架职责边界研究、修订与正式交付
-└── GOAL-022-open-issue-continuity  [active] 目标与议题的显式引用及按需上下文召回研究
+└── GOAL-022-open-issue-continuity  [done] 目标与议题的显式引用及按需上下文召回研究
 ```
 
 ## 状态表
@@ -582,7 +586,7 @@ GOAL-001-methodology-skills-feedback-evolution  [active]  真实项目反馈驱�
 | GOAL-019-independent-audit-lifecycle | 独立审计与探索子代理的运行边界修正及发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-13 |
 | GOAL-020-goal-drift-detection | 父子目标漂移的漏审根因、防护与发布 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-11-16 |
 | GOAL-021-framework-boundaries | 框架职责边界研究、修订与正式交付 | GOAL-001-methodology-skills-feedback-evolution | done | 100% | 2026-12-18 |
-| GOAL-022-open-issue-continuity | 目标与议题的显式引用及按需上下文召回研究 | GOAL-001-methodology-skills-feedback-evolution | active | — | 2026-12-18 |
+| GOAL-022-open-issue-continuity | 目标与议题的显式引用及按需上下文召回研究 | GOAL-001-methodology-skills-feedback-evolution | done | — | 2026-12-18 |
 
 ## 编号
 
