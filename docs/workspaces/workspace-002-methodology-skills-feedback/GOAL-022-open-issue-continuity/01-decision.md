@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-18
 updated: 2026-12-18
-version: 0.2.3
+version: 0.2.4
 ---
 
 # 决策与信息需求 · GOAL-022
@@ -32,8 +32,8 @@ version: 0.2.3
 | I-005 | 沿引用取得的内容何时足够回答当前问题？ | required | N3 召回边界 | S2 退出前 | 对照只读一处与继续读取的情形，核旧稿效力、缺权及失效时的可答范围 | verified | 所问事项或所依版本变化时 | [草案 §3～4](attachments/issue-protocol-draft.md) 读取与停止边界，缺权为推演 |
 | I-006 | 现有办法是否足够，若失效，补救的代价由谁承担？ | required | 建议与验收 | S3 呈审前 | 对照 N1～N3、反例及三方意见，比较写入引用、理解和修复的代价 | verified | 出现影响判断的反例时 | [E-007](02-execution/E-007-design.md) 及草案 §5 比较替代做法和成本 |
 | I-007 | 作者是否验收研究成果，如何处置草案？ | required | S3 验收及关门 | S3 退出前 | 核对作者对呈审版本的明确意见与授权范围 | verified | 授权变化时 | [D-005](01-decision/D-005-implementation.md) 作者验收草案并授权实施 |
-| I-008 | 消费文件是否保留，生产资料是否隔离？ | required | 候选隔离 | S4 退出前 | 安装升级、回滚、适用卸载、镜像与两包核验 | collecting | 受管面变化时 | E-1、E-2 待核 |
-| I-009 | 引用边界与协议兼容性如何？ | required | 候选兼容 | S4 退出前 | 核语法示例、路径、扩展字段、分发与 0.1.0 | collecting | 消费方式变化时 | E-3～5 待核 |
+| I-008 | 消费文件是否保留，生产资料是否隔离？ | required | 候选隔离 | S4 退出前 | 安装升级、回滚、适用卸载、镜像与两包核验 | verified | 受管面变化时 | [E-009](02-execution/E-009-candidate.md) 双根保留与两包隔离 |
+| I-009 | 引用边界与协议兼容性如何？ | required | 候选兼容 | S4 退出前 | 核语法示例、路径、扩展字段、分发与 0.1.0 | verified | 消费方式变化时 | [E-009](02-execution/E-009-candidate.md) 文档约定、示例及 0.1.0 兼容 |
 | I-010 | 是否放行独立审计？ | required | S5 进入 | 派发前 | 核作者后续明确指令 | open | 呈审后复核 | 本轮止于 self |
 
 I-004～I-006 按 [D-003](01-decision/D-003-scope.md) 收缩，原问题及状态可查该决定中的历史版本。[D-004](01-decision/D-004-design.md) 进一步限定为设计研究，验证结论不延伸到工具运行。新增有界实验、证据冲突或接受残余按 P-004 处理。
