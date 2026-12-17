@@ -6,7 +6,7 @@ status: active
 parent: GOAL-001-methodology-skills-feedback-evolution
 created: 2026-12-17
 updated: 2026-12-18
-version: 0.1.5
+version: 0.1.6
 ---
 
 # 决策索引 · GOAL-021
@@ -31,6 +31,6 @@ version: 0.1.5
 | I-004 | required | B 各承诺对应哪些证据与维护负担 | B 结论 | S3 交付前 | 逐宿主核对契约、测试、发行实例及成本依据 | verified | 实施前复核 | 助手回应 B，承诺和证据负担已核对，未证明实际就绪或净节约 |
 | I-005 | required | 授权和追加材料是否齐全 | 范围冻结 | S4 | 核对两会话原始消息与本仓基线 | verified | 授权变化 | D-006、追加纪要 |
 | I-006 | required | A、B 实际退出证据是否充分 | 发布前 | S6 | D-007 正反验证及 cross | verified | 候选变化 | E-009、A-006～008，仅工程候选 |
-| I-007 | required | 正式发行与消费是否成功 | 关门 | S7 | 查工作流、资产、安装、镜像及 #47 | collecting | 发布后 | 待发行 |
+| I-007 | required | 正式发行与消费是否成功 | 关门 | S7 | 查工作流、资产、安装、镜像及 #47 | verified | 资产或回执变化时 | [E-012](02-execution/E-012-release.md) 工作流成功、九资产、安装升级、GHCR、#47。审批字段原值 skipped，未认定人工点击 |
 
 I-003、I-004 由研究产生。缺少数据时说明可判定范围和补证条件，禁止把估算当实测。
